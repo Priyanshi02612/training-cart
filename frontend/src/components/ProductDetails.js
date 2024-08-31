@@ -44,7 +44,7 @@ const ProductDetails = () => {
 
   useEffect(() => {
     setSelectedImage(product.images[lightboxIndex]);
-  }, [lightboxIndex]);
+  }, [lightboxIndex, product.images]);
 
   return (
     <div className='container-fluid bg-light products-details p-4 px-lg-5 overflow-scroll '>
