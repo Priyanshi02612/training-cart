@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node index.js",
+    "server": "nodemon index.js",
+    "deploy": "netlify deploy --prod",
+    "build": "npx esbuild index.js --outfile=dist/bundle.js"
   },
   "author": "",
   "license": "ISC",
