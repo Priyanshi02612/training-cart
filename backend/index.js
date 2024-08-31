@@ -1,0 +1,42 @@
+const express = require('express');
+const cors = require('cors');
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT;
+const MONGODB_URI = process.env.MONGODB_URI;
+const FRONTEND_URL = process.env.FRONTEND_URL;
+
+app.use(
+  cors({
+    origin: FRONTEND_URL,
+    credentials: true,
+  })
+);
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+//listening server
+app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+
+//database connection
+mongoose.connect(MONGODB_URI, { dbName: 'Trainning_Cart' });
+
+const db = mongoose.connection;
+db.on('error', console.error.bind(console, 'connection error:'));
+db.once('open', function () {
+  console.log('Connected to DataBase');
+});
+
+//health-check
+app.use('/health-check', (req, res) => {
+  res.status(200).send({ message: 'Server is running' });
+});
+
+//API routes
+const productRouter = require('./routes/product.route');
+
+app.use('/api/products', productRouter);
