@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 
 const useFetchData = (fetchFunction, params) => {
   const [isLoading, setIsLoading] = useState(true);
@@ -10,10 +10,10 @@ const useFetchData = (fetchFunction, params) => {
       setIsLoading(true);
 
       try {
-        const responseData = await fetchFunction(params);
-        setData(responseData);
+        const response = await fetchFunction(params);
+        setData(response.data);
       } catch (e) {
-        setError(e?.message || "Error in fetching data");
+        setError(e?.message || 'Error in fetching data');
       }
 
       setIsLoading(false);

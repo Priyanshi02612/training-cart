@@ -9,12 +9,14 @@ import SearchProvider from './context/SearchContext';
 import PaymentPage from './components/PaymentPage';
 import UserDetails from './components/UserDetails';
 import PaymentProvider from './context/PaymentContext';
+import axios from 'axios';
+import { API_BASE_URL } from './config';
+
+axios.defaults.baseURL = API_BASE_URL;
 
 function App() {
   return (
-    <div
-      className='App position-relative vh-100 overflow-y-scroll'
-    >
+    <div className='App position-relative vh-100 overflow-y-scroll'>
       <ProductProvider>
         <SearchProvider>
           <BrowserRouter>

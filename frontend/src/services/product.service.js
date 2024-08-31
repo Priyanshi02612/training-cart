@@ -1,7 +1,9 @@
+import axios from 'axios';
+
 // Get all product's categories
 export const getAllProductsCategories = async () => {
   const responseCategories = await fetch(
-    "https://dummyjson.com/products/categories"
+    'https://dummyjson.com/products/categories'
   );
   const productsCategories = await responseCategories.json();
   return productsCategories;
@@ -9,11 +11,8 @@ export const getAllProductsCategories = async () => {
 
 //Get all products
 export const getAllProducts = async () => {
-  const responseProducts = await fetch(
-    "https://dummyjson.com/products?limit=150"
-  );
-  const productsData = await responseProducts.json();
-  return productsData.products;
+  const response = await axios.get('/api/products/');
+  return response.data;
 };
 
 //Search product based on query
