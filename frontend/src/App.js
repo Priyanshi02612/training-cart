@@ -11,6 +11,7 @@ import UserDetails from './components/UserDetails';
 import PaymentProvider from './context/PaymentContext';
 import axios from 'axios';
 import { API_BASE_URL } from './config';
+import OrderPage from './components/OrderPage';
 
 axios.defaults.baseURL = API_BASE_URL;
 
@@ -29,6 +30,7 @@ function App() {
                   element={<ProductDetails />}
                 />
                 <Route path='/cartpage' element={<Cart />} />
+                <Route path='/orders' element={<OrderPage />} />
                 <Route path='/cartpage/userDetails' element={<UserDetails />} />
                 <Route path='/userDetails/payment' element={<PaymentPage />} />
               </Routes>
