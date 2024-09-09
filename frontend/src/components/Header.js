@@ -9,8 +9,7 @@ const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const { searchValue, setSearchValue, handleSearchClick } =
-    useContext(SearchContext);
+  const { searchValue, setSearchValue } = useContext(SearchContext);
 
   const navigateToCarts = () => {
     navigate(`/cartpage`);
@@ -32,13 +31,10 @@ const Header = () => {
               <input
                 className='form-control'
                 type='text'
-                placeholder='Search...'
+                placeholder='Search Products...'
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
               />
-              <button className='btn btn-dark' onClick={handleSearchClick}>
-                Search
-              </button>
             </span>
 
             <div className='position-relative'>

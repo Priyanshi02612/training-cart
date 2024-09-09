@@ -13,32 +13,8 @@ const PageContent = () => {
     data: categories,
   } = useFetchData(getAllProductsCategories);
 
-  const { selectedCategory, handleCategoryChange, filteredProducts } =
+  const { filteredProducts, selectedCategory, handleCategoryChange } =
     useContext(SearchContext);
-
-  if (isLoading) {
-    return (
-      <div className='container-fluid d-flex align-items-center justify-content-center vh-100'>
-        <div className='text-center'>
-          <span
-            className='spinner-grow spinner-grow-sm mx-2'
-            role='status'
-            aria-hidden='true'
-          ></span>
-          <span
-            className='spinner-grow spinner-grow-sm mx-2'
-            role='status'
-            aria-hidden='true'
-          ></span>
-          <span
-            className='spinner-grow spinner-grow-sm mx-2'
-            role='status'
-            aria-hidden='true'
-          ></span>
-        </div>
-      </div>
-    );
-  }
 
   if (error) {
     return (
@@ -96,7 +72,27 @@ const PageContent = () => {
             ))}
           </ul>
         </div>
-        {filteredProducts.length > 0 ? (
+        {isLoading ? (
+          <div className='container-fluid d-flex align-items-center justify-content-center vh-100'>
+            <div className='text-center'>
+              <span
+                className='spinner-grow spinner-grow-sm mx-2'
+                role='status'
+                aria-hidden='true'
+              ></span>
+              <span
+                className='spinner-grow spinner-grow-sm mx-2'
+                role='status'
+                aria-hidden='true'
+              ></span>
+              <span
+                className='spinner-grow spinner-grow-sm mx-2'
+                role='status'
+                aria-hidden='true'
+              ></span>
+            </div>
+          </div>
+        ) : filteredProducts.length > 0 ? (
           <div className='col col-sm-12 col-md-7 col-lg-8 col-xl-10 container-fluid product-container d-flex flex-wrap  gap-3 position-sticky'>
             {filteredProducts?.map((product) => (
               <div key={product.id}>

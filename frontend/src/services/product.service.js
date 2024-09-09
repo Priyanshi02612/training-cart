@@ -12,11 +12,3 @@ export const getAllProducts = async () => {
   return response.data;
 };
 
-//Search product based on query
-export const getFilteredProductsByQuery = async (searchValue) => {
-  const responseFilteredProducts = await fetch(
-    `https://dummyjson.com/products/search?q=${searchValue}`
-  );
-  const searchedProducts = await responseFilteredProducts.json();
-  return searchedProducts.products;
-};
