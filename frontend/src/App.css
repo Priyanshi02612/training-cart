@@ -10,16 +10,6 @@ body {
   scrollbar-width: none;
 }
 
-/* Header */
-.header {
-  z-index: 1;
-}
-
-.app-logo {
-  cursor: pointer;
-  font-size: 40px !important;
-}
-
 /* Page content */
 .page-content {
   background-color: rgb(181, 187, 194);
@@ -49,8 +39,7 @@ body {
   width: 18rem;
 }
 
-.product-card,
-.add-to-cart-icon:hover {
+.product-card:hover {
   cursor: pointer;
 }
 
@@ -236,7 +225,8 @@ body {
     height: 64px !important;
   }
 
-  .lightbox-next,.lightbox-prev{
+  .lightbox-next,
+  .lightbox-prev {
     top: 140px;
   }
 }

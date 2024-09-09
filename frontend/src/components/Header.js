@@ -1,9 +1,10 @@
 import React, { useContext } from 'react';
-import { FaShoppingCart } from 'react-icons/fa';
+import { FaShoppingCart, FaUserCircle } from 'react-icons/fa';
 import { HiShoppingBag } from 'react-icons/hi2';
 import { ProductContext } from '../context/ProductContext';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { SearchContext } from '../context/SearchContext';
+import { Box, Flex, Icon, Input, Text } from '@chakra-ui/react';
 
 const Header = () => {
   const { totalProducts } = useContext(ProductContext);
@@ -21,49 +22,84 @@ const Header = () => {
   };
 
   return (
-    <nav className='navbar navbar-expand-sm header bg-secondary position-sticky top-0'>
-      <div className='container-fluid px-4 py-2'>
-        <span
-          className='navbar-brand text-light app-logo'
-          onClick={() => navigate('/')}
-        >
-          SwiftCart
-        </span>
+    <Flex
+      w='100%'
+      p='20px 40px'
+      justifyContent='space-between'
+      bg='#6c757d'
+      position='sticky'
+      top='0'
+      zIndex='99'
+      alignItems='center'
+      flexDir={{ base: 'column', md: 'row' }}
+    >
+      <Text
+        color='whitesmoke'
+        fontSize='40px'
+        cursor='pointer'
+        onClick={() => navigate('/')}
+      >
+        SwiftCart
+      </Text>
 
+      <Flex gap='8px' alignItems='center'>
         {location.pathname === '/' && (
-          <div className='d-flex gap-3 align-items-center'>
-            <span className='d-flex gap-2'>
-              <input
-                className='form-control'
-                type='text'
-                placeholder='Search Products...'
-                value={searchValue}
-                onChange={(e) => setSearchValue(e.target.value)}
-              />
-            </span>
-
-            <div>
-              <HiShoppingBag
-                className='fs-2 text-light add-to-cart-icon '
-                onClick={navigateToOrders}
-              />
-            </div>
-
-            <div className='position-relative'>
-              <FaShoppingCart
-                className='fs-2 text-light add-to-cart-icon '
-                onClick={navigateToCarts}
-              />
-              <span className='position-absolute top-0 cart-badge translate-middle'>
-                <span className='px-1 rounded rounded-circle text-dark bg-light text-center'>
-                  {totalProducts}
-                </span>
-              </span>
-            </div>
-          </div>
+          <Input
+            type='text'
+            placeholder='Search Products...'
+            bg='whitesmoke'
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
+          />
         )}
-      </div>
-    </nav>
+
+        <Icon
+          as={FaUserCircle}
+          w='40px'
+          h='40px'
+          cursor='pointer'
+          color='whitesmoke'
+        />
+
+        <Icon
+          as={HiShoppingBag}
+          w='40px'
+          h='40px'
+          cursor='pointer'
+          color='whitesmoke'
+          onClick={navigateToOrders}
+        />
+
+        <Box position='relative'>
+          <Icon
+            as={FaShoppingCart}
+            w='38px'
+            h='38px'
+            cursor='pointer'
+            color='whitesmoke'
+            onClick={navigateToCarts}
+          />
+          <Box
+            position='absolute'
+            top='8px'
+            right='-32px'
+            transform='translate(-50%,-50%)'
+          >
+            <Text
+              p='4px 8px'
+              fontSize='14px'
+              fontWeight='500'
+              borderRadius='50%'
+              color='black'
+              bg='whitesmoke'
+              textAlign='center'
+            >
+              {totalProducts}
+            </Text>
+          </Box>
+        </Box>
+      </Flex>
+    </Flex>
   );
 };
 
