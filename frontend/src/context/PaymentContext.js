@@ -1,11 +1,11 @@
 import { createContext, useContext, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom';
 import { ProductContext } from './ProductContext';
 
 export const PaymentContext = createContext();
 
 const PaymentProvider = ({ children }) => {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const [isChecked, setIsChecked] = useState(false);
   const { showToast } = useContext(ProductContext);
 
@@ -15,12 +15,7 @@ const PaymentProvider = ({ children }) => {
     localStorage.getItem('upi-id') || ''
   );
 
-  const handlePayment = (
-    userDetails,
-    totalAmount,
-    addedCartProducts,
-    paymentMethod
-  ) => {
+  const handlePayment = (userDetails, paymentMethod) => {
     const result = validateUser(userDetails);
 
     if (result?.error) {
@@ -34,9 +29,9 @@ const PaymentProvider = ({ children }) => {
     } else {
       showToast('Your details were saved successfully.', 'success');
 
-      navigate('/userDetails/payment', {
-        state: { userDetails, totalAmount, addedCartProducts },
-      });
+      // navigate('/userDetails/payment', {
+      //   state: { userDetails, totalAmount, addedCartProducts },
+      // });
     }
 
     localStorage.setItem('user-details', JSON.stringify(userDetails));

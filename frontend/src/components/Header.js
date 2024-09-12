@@ -1,104 +1,159 @@
 import React, { useContext } from 'react';
 import { FaShoppingCart, FaUserCircle } from 'react-icons/fa';
 import { HiShoppingBag } from 'react-icons/hi2';
+import { GiHamburgerMenu } from 'react-icons/gi';
 import { ProductContext } from '../context/ProductContext';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { SearchContext } from '../context/SearchContext';
-import { Box, Flex, Icon, Input, Text } from '@chakra-ui/react';
+import {
+  Flex,
+  Icon,
+  Image,
+  Input,
+  Text,
+  useDisclosure,
+} from '@chakra-ui/react';
+import logo from '../assets/logo_1.png';
+import MenuDrawer from './MenuDrawer';
 
 const Header = () => {
   const { totalProducts } = useContext(ProductContext);
   const navigate = useNavigate();
-  const location = useLocation();
+  const { onOpen, isOpen, onClose } = useDisclosure();
 
   const { searchValue, setSearchValue } = useContext(SearchContext);
 
   const navigateToCarts = () => {
     navigate(`/cartpage`);
+    setSearchValue('');
   };
 
-  const navigateToOrders = () => {
-    navigate(`/orders`);
+  const navigateToWishlist = () => {
+    navigate(`/wishlist`);
+    setSearchValue('');
   };
 
   return (
     <Flex
       w='100%'
-      p='20px 40px'
-      justifyContent='space-between'
-      bg='#6c757d'
+      p={{ base: '14px 28px', lg: '14px 36px', xl: '14px 80px' }}
+      gap='24px'
+      bg='#dddddd'
       position='sticky'
       top='0'
       zIndex='99'
       alignItems='center'
-      flexDir={{ base: 'column', md: 'row' }}
+      justifyContent={{ base: 'space-between', md: 'normal' }}
+      flexDir='row'
     >
-      <Text
-        color='whitesmoke'
-        fontSize='40px'
-        cursor='pointer'
-        onClick={() => navigate('/')}
+      <Flex alignItems='center' cursor='pointer' onClick={() => navigate('/')}>
+        <Image src={logo} w='60px' />
+
+        <Text mb='0' color='black' fontSize='32px' textTransform='uppercase'>
+          SwiftCart
+        </Text>
+      </Flex>
+
+      <Flex
+        flex='1'
+        gap='20px'
+        alignItems='center'
+        justifyContent='end'
+        display={{ base: 'none', md: 'flex' }}
       >
-        SwiftCart
-      </Text>
+        <Input
+          type='text'
+          placeholder='Search Products...'
+          bg='white'
+          value={searchValue}
+          onChange={(e) => setSearchValue(e.target.value)}
+        />
 
-      <Flex gap='8px' alignItems='center'>
-        {location.pathname === '/' && (
-          <Input
-            type='text'
-            placeholder='Search Products...'
-            bg='whitesmoke'
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
+        <Flex alignItems='center' cursor='pointer'>
+          <Icon
+            as={FaUserCircle}
+            w={{ base: '32px', md: '40px' }}
+            h={{ base: '32px', md: '40px' }}
           />
-        )}
 
-        <Icon
-          as={FaUserCircle}
-          w='40px'
-          h='40px'
+          <Text
+            mb='0'
+            color='black'
+            fontSize='20px'
+            textTransform='uppercase'
+            display={{ base: 'none', lg: 'block' }}
+          >
+            User
+          </Text>
+        </Flex>
+
+        <Flex alignItems='center' cursor='pointer' onClick={navigateToWishlist}>
+          <Icon
+            as={HiShoppingBag}
+            w={{ base: '32px', md: '40px' }}
+            h={{ base: '32px', md: '40px' }}
+          />
+
+          <Text
+            mb='0'
+            color='black'
+            fontSize='20px'
+            textTransform='uppercase'
+            display={{ base: 'none', lg: 'block' }}
+          >
+            Wishlist
+          </Text>
+        </Flex>
+
+        <Flex
+          position='relative'
+          alignItems='center'
           cursor='pointer'
-          color='whitesmoke'
-        />
-
-        <Icon
-          as={HiShoppingBag}
-          w='40px'
-          h='40px'
-          cursor='pointer'
-          color='whitesmoke'
-          onClick={navigateToOrders}
-        />
-
-        <Box position='relative'>
+          onClick={navigateToCarts}
+        >
           <Icon
             as={FaShoppingCart}
-            w='38px'
-            h='38px'
-            cursor='pointer'
-            color='whitesmoke'
-            onClick={navigateToCarts}
+            w={{ base: '32px', md: '38px' }}
+            h={{ base: '32px', md: '38px' }}
           />
-          <Box
+
+          <Text
+            w='38px'
+            fontSize='20px'
+            fontWeight='500'
             position='absolute'
-            top='8px'
-            right='-32px'
+            top='-2px'
+            right={{ base: '-40px', lg: '12px' }}
             transform='translate(-50%,-50%)'
           >
-            <Text
-              p='4px 8px'
-              fontSize='14px'
-              fontWeight='500'
-              borderRadius='50%'
-              color='black'
-              bg='whitesmoke'
-              textAlign='center'
-            >
-              {totalProducts}
-            </Text>
-          </Box>
-        </Box>
+            {totalProducts}
+          </Text>
+
+          <Text
+            mb='0'
+            color='black'
+            fontSize='20px'
+            textTransform='uppercase'
+            display={{ base: 'none', lg: 'block' }}
+          >
+            Cart
+          </Text>
+        </Flex>
       </Flex>
+
+      <Icon
+        as={GiHamburgerMenu}
+        w='28px'
+        h='28px'
+        onClick={onOpen}
+        display={{ base: 'block', md: 'none' }}
+      />
+
+      <MenuDrawer
+        isOpen={isOpen}
+        onClose={onClose}
+        totalProducts={totalProducts}
+      />
     </Flex>
   );
 };

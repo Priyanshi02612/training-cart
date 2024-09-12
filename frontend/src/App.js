@@ -2,12 +2,10 @@ import './App.css';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Header from './components/Header';
 import PageContent from './components/PageContent';
-import ProductDetails from './components/ProductDetails';
+import SingleProduct from './components/SingleProduct';
 import Cart from './components/Cart';
 import ProductProvider from './context/ProductContext';
 import SearchProvider from './context/SearchContext';
-import PaymentPage from './components/PaymentPage';
-import UserDetails from './components/UserDetails';
 import PaymentProvider from './context/PaymentContext';
 import axios from 'axios';
 import { API_BASE_URL } from './config';
@@ -27,12 +25,11 @@ function App() {
                 <Route path='/' element={<PageContent />} />
                 <Route
                   path='/products/:productTitle'
-                  element={<ProductDetails />}
+                  element={<SingleProduct />}
                 />
                 <Route path='/cartpage' element={<Cart />} />
                 <Route path='/orders' element={<OrderPage />} />
-                <Route path='/cartpage/userDetails' element={<UserDetails />} />
-                <Route path='/userDetails/payment' element={<PaymentPage />} />
+                <Route path='/wishlist' element={<OrderPage />} />
               </Routes>
             </PaymentProvider>
           </BrowserRouter>

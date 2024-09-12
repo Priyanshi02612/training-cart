@@ -5,6 +5,16 @@ import useCount from '../hook/useCount';
 import noDataFound from '../assets/no-data-found.jpg';
 import Rating from 'react-rating';
 import { AiFillStar, AiOutlineStar } from 'react-icons/ai';
+import {
+  Box,
+  Button,
+  Card,
+  CardBody,
+  Flex,
+  Icon,
+  Image,
+  Text,
+} from '@chakra-ui/react';
 
 const Product = (productData) => {
   const navigate = useNavigate();
@@ -27,87 +37,102 @@ const Product = (productData) => {
 
   return (
     <>
-      <div
-        className='card product-card p-2'
-        onClick={() => navigateToProductDetails()}
-      >
-        <img
-          src={product.thumbnail ? product.thumbnail : noDataFound}
-          className='card-img-top align-self-center'
-          alt='...'
-        />
-        <hr className='mt-2' />
-        <div className='card-body'>
-          <h4 className='card-title product-title'>{product.title}</h4>
+      <Card boxShadow='lg' w='18rem' onClick={() => navigateToProductDetails()}>
+        <CardBody>
+          <Image
+            src={product.thumbnail ? product.thumbnail : noDataFound}
+            alt='...'
+          />
 
-          <div className='d-flex justify-content-between align-items-center'>
-            <span className='card-title fw-bolder text-success h4'>
+          <hr />
+
+          <Text fontSize='20px' fontWeight='600' mb='0' noOfLines='1'>
+            {product.title}
+          </Text>
+
+          <Flex justifyContent='space-between' alignItems='center'>
+            <Text fontWeight='bold' color='green' fontSize='20px' mb='0'>
               ${product.price}
-            </span>
+            </Text>
 
-            {!isDisable && <span>{product.availabilityStatus}</span>}
+            {!isDisable && <Text mb='0'>{product.availabilityStatus}</Text>}
 
-            {isDisable && <span className='text-danger h6'>Out of stock!</span>}
-          </div>
+            {isDisable && (
+              <Text color='red' fontSize='14px' mb='0'>
+                Out of stock!
+              </Text>
+            )}
+          </Flex>
 
-          <div className='fs-5'>
+          <Box fontSize='20px'>
             <Rating
               initialRating={product.rating}
               readonly
-              emptySymbol={
-                <span style={{ color: 'gray', fontSize: '28px' }}>
-                  <AiOutlineStar />
-                </span>
-              }
-              fullSymbol={
-                <span style={{ color: '#495057', fontSize: '28px' }}>
-                  <AiFillStar />
-                </span>
-              }
+              emptySymbol={<Icon as={AiOutlineStar} color='transparent' />}
+              fullSymbol={<Icon as={AiFillStar} color='#f3b90dde' />}
             />
-          </div>
+          </Box>
 
-          <div className='row text-center align-items-center gap-2'>
-            <button
-              className='col btn btn-secondary btn-sm d-flex justify-content-center'
+          <Flex gap='24px' alignItems='center'>
+            <Button
+              flex='1'
+              bg='#6c757d'
+              color='whitesmoke'
+              _hover={{ backgroundColor: '#6c757d' }}
+              size='sm'
               onClick={decrementProductQuantity}
-              disabled={isDecrementDisable}
+              isDisabled={isDecrementDisable}
             >
-              <FaMinus />
-            </button>
+              <Icon as={FaMinus} />
+            </Button>
 
-            <div className='col fs-4'>{quantity}</div>
+            <Text mb='0' fontSize='20px'>
+              {quantity}
+            </Text>
 
-            <button
-              className='col btn btn-secondary btn-sm d-flex justify-content-center'
+            <Button
+              flex='1'
+              bg='#6c757d'
+              color='whitesmoke'
+              _hover={{ backgroundColor: '#6c757d' }}
+              size='sm'
               onClick={incrementProductQuantity}
-              disabled={isDisable}
+              isDisabled={isDisable}
             >
-              <FaPlus />
-            </button>
-          </div>
+              <Icon as={FaPlus} />
+            </Button>
+          </Flex>
 
-          <div className='row gap-3 mt-2'>
-            <button
-              className='col btn btn-dark text-center d-flex gap-1 align-items-center justify-content-center px-0'
+          <Flex gap='4px' alignItems='center' mt='8px'>
+            <Button
+              variant='outline'
+              borderRadius='0'
+              size='md'
+              gap='4px'
+              _hover={{ backgroundColor: 'black', color: 'whitesmoke' }}
               onClick={addToCartHandler}
-              disabled={isDisable}
+              isDisabled={isDisable}
             >
-              <FaShoppingCart />
+              <Icon as={FaShoppingCart} />
               Add to cart
-            </button>
+            </Button>
 
-            <button
-              className='col btn btn-dark text-center d-flex gap-1 align-items-center justify-content-center px-0'
+            <Button
+              borderRadius='0'
+              bg='black'
+              size='md'
+              color='whitesmoke'
+              _hover={{ backgroundColor: '#463f3f' }}
+              gap='4px'
               onClick={handleBuyNow}
-              disabled={isDisable}
+              isDisabled={isDisable}
             >
-              <FaShoppingBag />
+              <Icon as={FaShoppingBag} />
               Buy Now
-            </button>
-          </div>
-        </div>
-      </div>
+            </Button>
+          </Flex>
+        </CardBody>
+      </Card>
     </>
   );
 };

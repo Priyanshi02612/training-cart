@@ -4,20 +4,11 @@ body {
   font-family: 'Work Sans', sans-serif !important;
   font-optical-sizing: auto;
   font-style: normal;
+  background: #f3f3f3 !important;
 }
 
 .App {
   scrollbar-width: none;
-}
-
-/* Page content */
-.page-content {
-  background-color: rgb(181, 187, 194);
-}
-
-/* Product Categories */
-.list-group-item {
-  cursor: pointer;
 }
 
 .active-category {
@@ -32,31 +23,6 @@ body {
   overflow-y: scroll;
   scrollbar-width: none;
   height: 84vh;
-}
-
-/* Products */
-.product-card {
-  width: 18rem;
-}
-
-.product-card:hover {
-  cursor: pointer;
-}
-
-.card-img-top {
-  width: 16rem;
-  height: 250px;
-}
-
-.product-title {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-}
-
-.product-image {
-  width: 500px !important;
-  height: 500px;
 }
 
 .product-image-child {
@@ -76,146 +42,13 @@ body {
 }
 
 .products-details {
-  /* height: 88vh; */
   scrollbar-width: none;
-  user-select: none;
+  user-select: text;
 }
 
-.lightbox-image {
-  width: 100px;
-}
-
-/* Cart */
-.cartproduct-container {
-  height: 780px;
-  scrollbar-width: none;
-}
-
-.product-description {
-  max-height: 180px;
-  max-width: 300px;
-  overflow-y: hidden;
-  text-overflow: ellipsis;
-}
-
-.cart-image {
-  width: 300px !important;
-  height: 284px !important;
-}
-
-.remove-product {
-  cursor: pointer;
-}
-
-.remove-product:hover {
-  color: grey;
-}
-
-.cart-badge {
-  right: -18px;
-}
-
-/* User login page */
-.login-form {
-  height: max-content;
-}
-
-.methods-tab {
-  width: 100%;
-}
-
-.user-details-container {
-  width: 1000px;
-}
-
-@media only screen and (max-width: 800px) {
-  .cart-empty {
-    width: auto !important;
-  }
-
-  .card {
-    width: 20rem;
-  }
-
-  .card-img-top {
-    width: 18rem;
-  }
-
-  .payment-method-container {
-    width: 112px !important;
-  }
-
-  .methods-tab {
-    width: 340px;
-  }
-
-  .user-details-container {
-    width: 320px;
-  }
-}
-@media screen and (width: 1024px) {
-  .user-details-container {
-    width: 600px;
-  }
-
-  .methods-tab {
-    width: 560px;
-  }
-}
-
-@media screen and (width: 1440px) {
-  .card {
-    width: 22rem;
-  }
-}
-
-.payment-method {
-  background-color: white;
-}
-
-.active-method {
-  background-color: #e6e6e6;
-}
-
-.payment-image {
-  width: 80px;
-  height: 72px;
-}
-
-.terms-and-condition-text {
-  font-size: 12px;
-}
-
-.payment-method-container {
-  width: 200px;
-}
-
-.app-image {
-  height: 56px;
-}
-
-.text-upi:hover {
-  color: black !important;
-  cursor: pointer !important;
-}
-
-.lightbox-prev,
-.lightbox-next {
-  position: absolute;
-  top: 212px;
-  transform: translateY(-50%);
-  font-size: 30px;
-  color: #fff;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.lightbox-prev {
-  left: -55px;
-}
-
-.lightbox-next {
-  right: -55px;
+::selection {
+  background: rgb(175, 175, 175) !important;
+  color: black;
 }
 
 @media screen and (max-width: 425px) {
@@ -223,10 +56,5 @@ body {
   .selected-image {
     width: 64px !important;
     height: 64px !important;
-  }
-
-  .lightbox-next,
-  .lightbox-prev {
-    top: 140px;
   }
 }
