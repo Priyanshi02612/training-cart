@@ -7,10 +7,6 @@ body {
   background: #f3f3f3 !important;
 }
 
-.App {
-  scrollbar-width: none;
-}
-
 .active-category {
   background-color: lightslategrey !important;
   color: white;

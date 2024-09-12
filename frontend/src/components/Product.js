@@ -36,104 +36,117 @@ const Product = (productData) => {
   };
 
   return (
-    <>
-      <Card boxShadow='lg' w='18rem' onClick={() => navigateToProductDetails()}>
-        <CardBody>
+    <Card
+      boxShadow='lg'
+      w={{ base: '346px', md: '538px', lg: '270px', xl: '320px' }}
+      onClick={() => navigateToProductDetails()}
+    >
+      <CardBody>
+        <Flex flexDir={{ base: 'row', lg: 'column' }}>
           <Image
             src={product.thumbnail ? product.thumbnail : noDataFound}
             alt='...'
+            w={{ base: '40%', md: '35%', lg: '100%' }}
+            h={{ base: '40%', md: 'auto' }}
           />
 
-          <hr />
-
-          <Text fontSize='20px' fontWeight='600' mb='0' noOfLines='1'>
-            {product.title}
-          </Text>
-
-          <Flex justifyContent='space-between' alignItems='center'>
-            <Text fontWeight='bold' color='green' fontSize='20px' mb='0'>
-              ${product.price}
+          <Flex flexDir='column' justifyContent='center'>
+            <Text
+              fontSize='20px'
+              fontWeight='600'
+              mb='0'
+              noOfLines={{ base: '2', lg: '1' }}
+            >
+              {product.title}
             </Text>
 
-            {!isDisable && <Text mb='0'>{product.availabilityStatus}</Text>}
-
-            {isDisable && (
-              <Text color='red' fontSize='14px' mb='0'>
-                Out of stock!
+            <Flex justifyContent='space-between' alignItems='center'>
+              <Text fontWeight='bold' color='green' fontSize='20px' mb='0'>
+                ${product.price}
               </Text>
-            )}
+
+              {!isDisable && <Text mb='0'>{product.availabilityStatus}</Text>}
+
+              {isDisable && (
+                <Text color='red' fontSize='14px' mb='0'>
+                  Out of stock!
+                </Text>
+              )}
+            </Flex>
+
+            <Box fontSize='20px'>
+              <Rating
+                initialRating={product.rating}
+                readonly
+                emptySymbol={<Icon as={AiOutlineStar} color='transparent' />}
+                fullSymbol={<Icon as={AiFillStar} color='#f3b90dde' />}
+              />
+            </Box>
+
+            <Flex gap='24px' alignItems='center'>
+              <Button
+                flex={{ base: 'none', lg: '1' }}
+                bg='#6c757d'
+                color='whitesmoke'
+                _hover={{ backgroundColor: '#6c757d' }}
+                size='xs'
+                onClick={decrementProductQuantity}
+                isDisabled={isDecrementDisable}
+              >
+                <Icon as={FaMinus} />
+              </Button>
+
+              <Text mb='0' fontSize='20px'>
+                {quantity}
+              </Text>
+
+              <Button
+                flex={{ base: 'none', lg: '1' }}
+                bg='#6c757d'
+                color='whitesmoke'
+                _hover={{ backgroundColor: '#6c757d' }}
+                size='xs'
+                onClick={incrementProductQuantity}
+                isDisabled={isDisable}
+              >
+                <Icon as={FaPlus} />
+              </Button>
+            </Flex>
           </Flex>
+        </Flex>
 
-          <Box fontSize='20px'>
-            <Rating
-              initialRating={product.rating}
-              readonly
-              emptySymbol={<Icon as={AiOutlineStar} color='transparent' />}
-              fullSymbol={<Icon as={AiFillStar} color='#f3b90dde' />}
-            />
-          </Box>
+        <Flex gap='4px' alignItems='center' mt='8px'>
+          <Button
+            flex='1'
+            variant='outline'
+            borderRadius='0'
+            size='md'
+            gap='4px'
+            _hover={{ backgroundColor: 'black', color: 'whitesmoke' }}
+            onClick={addToCartHandler}
+            isDisabled={isDisable}
+          >
+            <Icon as={FaShoppingCart} />
+            Add to cart
+          </Button>
 
-          <Flex gap='24px' alignItems='center'>
-            <Button
-              flex='1'
-              bg='#6c757d'
-              color='whitesmoke'
-              _hover={{ backgroundColor: '#6c757d' }}
-              size='sm'
-              onClick={decrementProductQuantity}
-              isDisabled={isDecrementDisable}
-            >
-              <Icon as={FaMinus} />
-            </Button>
-
-            <Text mb='0' fontSize='20px'>
-              {quantity}
-            </Text>
-
-            <Button
-              flex='1'
-              bg='#6c757d'
-              color='whitesmoke'
-              _hover={{ backgroundColor: '#6c757d' }}
-              size='sm'
-              onClick={incrementProductQuantity}
-              isDisabled={isDisable}
-            >
-              <Icon as={FaPlus} />
-            </Button>
-          </Flex>
-
-          <Flex gap='4px' alignItems='center' mt='8px'>
-            <Button
-              variant='outline'
-              borderRadius='0'
-              size='md'
-              gap='4px'
-              _hover={{ backgroundColor: 'black', color: 'whitesmoke' }}
-              onClick={addToCartHandler}
-              isDisabled={isDisable}
-            >
-              <Icon as={FaShoppingCart} />
-              Add to cart
-            </Button>
-
-            <Button
-              borderRadius='0'
-              bg='black'
-              size='md'
-              color='whitesmoke'
-              _hover={{ backgroundColor: '#463f3f' }}
-              gap='4px'
-              onClick={handleBuyNow}
-              isDisabled={isDisable}
-            >
-              <Icon as={FaShoppingBag} />
-              Buy Now
-            </Button>
-          </Flex>
-        </CardBody>
-      </Card>
-    </>
+          <Button
+            flex='1'
+            borderRadius='0'
+            bg='black'
+            size='md'
+            color='whitesmoke'
+            _hover={{ backgroundColor: '#463f3f' }}
+            gap='4px'
+            onClick={handleBuyNow}
+            isDisabled={isDisable}
+          >
+            <Icon as={FaShoppingBag} />
+            Buy Now
+          </Button>
+        </Flex>
+      </CardBody>
+    </Card>
   );
 };
 

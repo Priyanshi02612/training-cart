@@ -8,41 +8,55 @@ import {
   Box,
   Flex,
   Image,
+  Input,
   Select,
   SimpleGrid,
   Spinner,
   Text,
+  useToast,
 } from '@chakra-ui/react';
 import CategoryBar from './CategoryBar';
 
 const PageContent = () => {
   const {
     isLoading,
-    error,
     data: categories,
+    error,
   } = useFetchData(getAllProductsCategories);
 
-  const { filteredProducts, selectedCategory, handleCategoryChange } =
-    useContext(SearchContext);
+  const {
+    filteredProducts,
+    selectedCategory,
+    handleCategoryChange,
+    searchValue,
+    setSearchValue,
+  } = useContext(SearchContext);
+
+  const toast = useToast();
 
   if (error) {
-    return (
-      <div className='container-fluid h2 text-center mt-5 p-5 text-secondary d-flex flex-column align-items-center justify-content-center'>
-        <img
-          className='img-fluid w-25 cart-empty'
-          src={noDataFound}
-          alt='no data found'
-        />
-        <span>Error while fetching details....</span>
-      </div>
-    );
+    toast({
+      title: 'Error',
+      status: 'error',
+      isClosable: true,
+      duration: 2000,
+    });
   }
 
   return (
     <Box p='20px'>
+      <Input
+        type='text'
+        placeholder='Search Products...'
+        bg='white'
+        display={{ base: 'block', md: 'none' }}
+        value={searchValue}
+        onChange={(e) => setSearchValue(e.target.value)}
+      />
+
       <Select
         display={{ base: 'block', md: 'none' }}
-        mb='12px'
+        my='12px'
         onChange={(e) => handleCategoryChange(e.target.value)}
         value={selectedCategory}
       >
@@ -66,37 +80,42 @@ const PageContent = () => {
         ))}
       </Select>
 
-      <Flex gap='20px' px='20px'>
+      <Flex gap='20px' justifyContent={{ base: 'center', md: 'normal' }}>
         <CategoryBar />
 
         {isLoading ? (
-          <Flex>
+          <Flex alignItems='center' justifyContent='center' w='100%' h='80vh'>
             <Spinner size='lg' />
           </Flex>
         ) : filteredProducts.length > 0 ? (
-          <Box position='sticky'>
+          <Box position='sticky' flex='1'>
             <SimpleGrid
-              columns={{ base: '1', lg: '2', xl: '3', '2xl': '5' }}
-              spacing='7'
+              columns={{ base: '1', lg: '3', xl: '4', '2xl': '5' }}
+              spacing='2'
               position='sticky'
               className='product-container'
             >
               {filteredProducts?.map((product) => (
-                <Box key={product.id}>
-                  <Product product={product} />
-                </Box>
+                <Product product={product} key={product.id} />
               ))}
             </SimpleGrid>
           </Box>
         ) : (
-          <Flex alignItems='center' justifyContent='center'>
+          <Flex
+            alignItems='center'
+            justifyContent='center'
+            w='100%'
+            flexDir='column'
+            gap='20px'
+          >
             <Image
               w='25%'
               className='cart-empty'
               src={noDataFound}
               alt='no data found'
             />
-            <Text>No matched data...</Text>
+
+            <Text fontSize='32px'>No data found!</Text>
           </Flex>
         )}
       </Flex>
