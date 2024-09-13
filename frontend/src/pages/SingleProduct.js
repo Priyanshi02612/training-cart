@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Box, Button } from '@chakra-ui/react';
-import Reviews from './Reviews';
-import ProductDetails from './ProductDetails';
+import ProductDetails from '../components/ProductDetails';
+import Reviews from '../components/Reviews';
 
 const SingleProduct = () => {
   const navigate = useNavigate();

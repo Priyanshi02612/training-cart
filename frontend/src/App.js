@@ -1,12 +1,15 @@
 import './App.css';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import PageContent from './components/PageContent';
-import SingleProduct from './components/SingleProduct';
-import Cart from './components/Cart';
+import PageContent from './pages/PageContent';
+import Cart from './pages/Cart';
 import axios from 'axios';
 import { API_BASE_URL } from './config';
-import OrderPage from './components/OrderPage';
+import OrderPage from './pages/OrderPage';
 import AppLayout from './components/AppLayout';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import WishList from './pages/WishList';
+import SingleProduct from './pages/SingleProduct';
 
 axios.defaults.baseURL = API_BASE_URL;
 
@@ -19,8 +22,10 @@ function App() {
           <Route path='/products/:productTitle' element={<SingleProduct />} />
           <Route path='/cartpage' element={<Cart />} />
           <Route path='/orders' element={<OrderPage />} />
-          <Route path='/wishlist' element={<OrderPage />} />
+          <Route path='/wishlist' element={<WishList />} />
         </Route>
+        <Route path='/login' element={<LoginPage />} />
+        <Route path='/register' element={<RegisterPage />} />
       </Routes>
     </BrowserRouter>
   );

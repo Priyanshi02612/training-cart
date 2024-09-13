@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import Product from './Product';
+import Product from '../components/Product';
 import useFetchData from '../hook/useFetchData';
 import { getAllProductsCategories } from '../services/product.service';
 import { SearchContext } from '../context/SearchContext';
@@ -15,7 +15,7 @@ import {
   Text,
   useToast,
 } from '@chakra-ui/react';
-import CategoryBar from './CategoryBar';
+import CategoryBar from '../components/CategoryBar';
 
 const PageContent = () => {
   const {
