@@ -4,12 +4,16 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { ChakraProvider } from '@chakra-ui/react';
+import { GoogleOAuthProvider } from '@react-oauth/google';
+import { CLIENT_ID } from './config';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
-  <ChakraProvider>
-    <App />
-  </ChakraProvider>
+  <GoogleOAuthProvider clientId={CLIENT_ID}>
+    <ChakraProvider>
+      <App />
+    </ChakraProvider>
+  </GoogleOAuthProvider>
 );
 
 // If you want to start measuring performance in your app, pass a function

@@ -39,6 +39,8 @@ app.use('/health-check', (req, res) => {
 //API routes
 const productRouter = require('./routes/product.route');
 const categoryRouter = require('./routes/category.route');
+const authRouter = require('./routes/auth.route');
 
 app.use('/api/products', productRouter);
 app.use('/api/categories', categoryRouter);
+app.use('/api/auth', authRouter);
