@@ -117,6 +117,12 @@ const LoginPage = () => {
     },
   });
 
+  const handleKeyPress = (event) => {
+    if (event.key === 'Enter') {
+      handleLoginUser();
+    }
+  };
+
   return (
     <Flex alignItems='center' justifyContent='center' h='100vh'>
       <Flex
@@ -167,6 +173,7 @@ const LoginPage = () => {
               onChange={(e) =>
                 setLoginData({ ...loginData, email: e.target.value })
               }
+              onKeyDown={(event) => handleKeyPress(event)}
             />
           </FormControl>
 
@@ -181,6 +188,7 @@ const LoginPage = () => {
                 onChange={(e) =>
                   setLoginData({ ...loginData, password: e.target.value })
                 }
+                onKeyDown={(event) => handleKeyPress(event)}
               />
 
               <InputRightElement>

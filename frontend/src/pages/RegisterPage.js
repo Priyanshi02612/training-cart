@@ -82,6 +82,12 @@ const RegisterPage = () => {
     }
   };
 
+    const handleKeyPress = (event) => {
+      if (event.key === 'Enter') {
+        handleRegisterUser();
+      }
+    };
+
   return (
     <Flex alignItems='center' justifyContent='center' h='100vh'>
       <Flex
@@ -108,6 +114,7 @@ const RegisterPage = () => {
               onChange={(e) =>
                 setRegisterData({ ...registerData, email: e.target.value })
               }
+              onKeyDown={(event) => handleKeyPress(event)}
             />
           </FormControl>
 
@@ -121,6 +128,7 @@ const RegisterPage = () => {
               onChange={(e) =>
                 setRegisterData({ ...registerData, contact: e.target.value })
               }
+              onKeyDown={(event) => handleKeyPress(event)}
             />
           </FormControl>
 
@@ -135,6 +143,7 @@ const RegisterPage = () => {
                 onChange={(e) =>
                   setRegisterData({ ...registerData, password: e.target.value })
                 }
+                onKeyDown={(event) => handleKeyPress(event)}
               />
 
               <InputRightElement>
