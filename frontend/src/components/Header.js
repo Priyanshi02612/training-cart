@@ -1,16 +1,24 @@
 import React, { useContext } from 'react';
-import { FaShoppingCart, FaUserCircle } from 'react-icons/fa';
-import { HiShoppingBag } from 'react-icons/hi2';
+import {
+  HiOutlineShoppingBag,
+  HiOutlineShoppingCart,
+  HiOutlineUser,
+} from 'react-icons/hi2';
+import { IoSearchOutline } from 'react-icons/io5';
 import { GiHamburgerMenu } from 'react-icons/gi';
 import { ProductContext } from '../context/ProductContext';
 import { useNavigate } from 'react-router-dom';
 import { SearchContext } from '../context/SearchContext';
 import {
+  Box,
   Flex,
   Icon,
   Image,
   Input,
+  InputGroup,
+  InputRightElement,
   Text,
+  Tooltip,
   useDisclosure,
 } from '@chakra-ui/react';
 import logo from '../assets/logo_1.png';
@@ -30,6 +38,11 @@ const Header = () => {
 
   const navigateToWishlist = () => {
     navigate(`/wishlist`);
+    setSearchValue('');
+  };
+
+  const navigateToProfile = () => {
+    navigate(`/profile`);
     setSearchValue('');
   };
 
@@ -56,89 +69,59 @@ const Header = () => {
 
       <Flex
         flex='1'
-        gap='20px'
+        gap='12px'
         alignItems='center'
         justifyContent='end'
         display={{ base: 'none', md: 'flex' }}
       >
-        <Input
-          type='text'
-          placeholder='Search Products...'
-          bg='white'
-          value={searchValue}
-          onChange={(e) => setSearchValue(e.target.value)}
-        />
-
-        <Flex alignItems='center' cursor='pointer'>
-          <Icon
-            as={FaUserCircle}
-            w={{ base: '32px', md: '40px' }}
-            h={{ base: '32px', md: '40px' }}
+        <InputGroup w={{ xl: '30%' }}>
+          <Input
+            type='text'
+            placeholder='Search Products...'
+            bg='white'
+            value={searchValue}
+            onChange={(e) => setSearchValue(e.target.value)}
           />
 
-          <Text
-            mb='0'
-            color='black'
-            fontSize='20px'
-            textTransform='uppercase'
-            display={{ base: 'none', lg: 'block' }}
-          >
-            User
-          </Text>
-        </Flex>
+          <InputRightElement>
+            <Icon as={IoSearchOutline} w='32px' h='32px' />
+          </InputRightElement>
+        </InputGroup>
 
-        <Flex alignItems='center' cursor='pointer' onClick={navigateToWishlist}>
-          <Icon
-            as={HiShoppingBag}
-            w={{ base: '32px', md: '40px' }}
-            h={{ base: '32px', md: '40px' }}
-          />
+        <Tooltip label='Profile' hasArrow placement='bottom'>
+          <Box cursor='pointer' onClick={navigateToProfile}>
+            <Icon as={HiOutlineUser} w='32px' h='32px' />
+          </Box>
+        </Tooltip>
 
-          <Text
-            mb='0'
-            color='black'
-            fontSize='20px'
-            textTransform='uppercase'
-            display={{ base: 'none', lg: 'block' }}
-          >
-            Wishlist
-          </Text>
-        </Flex>
+        <Tooltip label='Wishlist' hasArrow placement='bottom'>
+          <Box cursor='pointer' onClick={navigateToWishlist}>
+            <Icon as={HiOutlineShoppingBag} w='32px' h='32px' />
+          </Box>
+        </Tooltip>
 
-        <Flex
-          position='relative'
-          alignItems='center'
-          cursor='pointer'
-          onClick={navigateToCarts}
-        >
-          <Icon
-            as={FaShoppingCart}
-            w={{ base: '32px', md: '38px' }}
-            h={{ base: '32px', md: '38px' }}
-          />
+        <Tooltip label='Cart' placement='bottom' hasArrow>
+          <Box cursor='pointer' onClick={navigateToCarts}>
+            <Icon
+              as={HiOutlineShoppingCart}
+              w='32px'
+              h='32px'
+              position='relative'
+            />
 
-          <Text
-            w='38px'
-            fontSize='20px'
-            fontWeight='500'
-            position='absolute'
-            top='-2px'
-            right={{ base: '-40px', lg: '12px' }}
-            transform='translate(-50%,-50%)'
-          >
-            {totalProducts}
-          </Text>
-
-          <Text
-            mb='0'
-            color='black'
-            fontSize='20px'
-            textTransform='uppercase'
-            display={{ base: 'none', lg: 'block' }}
-          >
-            Cart
-          </Text>
-        </Flex>
+            <Text
+              w='38px'
+              fontSize='20px'
+              fontWeight='500'
+              position='absolute'
+              top='16px'
+              right={{ base: '-12px', lg: '40px' }}
+              transform='translate(-50%,-50%)'
+            >
+              {totalProducts}
+            </Text>
+          </Box>
+        </Tooltip>
       </Flex>
 
       <Icon
