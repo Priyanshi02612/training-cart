@@ -4,12 +4,12 @@ import PageContent from './pages/PageContent';
 import Cart from './pages/Cart';
 import axios from 'axios';
 import { API_BASE_URL } from './config';
-import OrderPage from './pages/OrderPage';
 import AppLayout from './components/AppLayout';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import WishList from './pages/WishList';
 import SingleProduct from './pages/SingleProduct';
+import MyAccount from './pages/MyAccount';
 
 axios.defaults.baseURL = API_BASE_URL;
 
@@ -21,8 +21,8 @@ function App() {
           <Route path='/' element={<PageContent />} />
           <Route path='/products/:productTitle' element={<SingleProduct />} />
           <Route path='/cartpage' element={<Cart />} />
-          <Route path='/orders' element={<OrderPage />} />
           <Route path='/wishlist' element={<WishList />} />
+          <Route path='/profile' element={<MyAccount />} />
         </Route>
         <Route path='/login' element={<LoginPage />} />
         <Route path='/register' element={<RegisterPage />} />
