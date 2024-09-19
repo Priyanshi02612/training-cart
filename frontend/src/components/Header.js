@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import { SearchContext } from '../context/SearchContext';
 import {
   Box,
+  Button,
   Flex,
   Icon,
   Image,
@@ -23,12 +24,14 @@ import {
 } from '@chakra-ui/react';
 import logo from '../assets/logo_1.png';
 import MenuDrawer from './MenuDrawer';
+import { UserContext } from '../context/UserContext';
 
 const Header = () => {
   const { totalProducts } = useContext(ProductContext);
   const navigate = useNavigate();
   const { onOpen, isOpen, onClose } = useDisclosure();
 
+  const { user } = useContext(UserContext);
   const { searchValue, setSearchValue } = useContext(SearchContext);
 
   const navigateToCarts = () => {
@@ -42,7 +45,11 @@ const Header = () => {
   };
 
   const navigateToProfile = () => {
-    navigate(`/profile`);
+    if (user !== null) {
+      navigate(`/profile`);
+    } else {
+      navigate('/login');
+    }
     setSearchValue('');
   };
 
@@ -88,9 +95,29 @@ const Header = () => {
           </InputRightElement>
         </InputGroup>
 
-        <Tooltip label='Profile' hasArrow placement='bottom'>
+        <Tooltip
+          label={user !== null ? 'Profile' : 'Login'}
+          hasArrow
+          placement='bottom'
+        >
           <Box cursor='pointer' onClick={navigateToProfile}>
-            <Icon as={HiOutlineUser} w='32px' h='32px' />
+            {user !== null ? (
+              <Flex alignItems='center'>
+                <Icon as={HiOutlineUser} w='32px' h='32px' />
+
+                <Text mb='0'>{user?.lastname}</Text>
+              </Flex>
+            ) : (
+              <Button
+                bg='tranparent'
+                color='black'
+                letterSpacing='2px'
+                borderRadius='0'
+                _hover={{ backgroundColor: '#f3f3f3' }}
+              >
+                Login
+              </Button>
+            )}
           </Box>
         </Tooltip>
 

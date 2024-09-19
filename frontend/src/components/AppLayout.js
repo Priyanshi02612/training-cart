@@ -5,6 +5,7 @@ import ProductProvider from '../context/ProductContext';
 import SearchProvider from '../context/SearchContext';
 import PaymentProvider from '../context/PaymentContext';
 import Header from './Header';
+import UserProvider from '../context/UserContext';
 
 const AppLayout = () => {
   return (
@@ -14,14 +15,16 @@ const AppLayout = () => {
       overflowY='scroll'
       style={{ scrollbarWidth: 'none' }}
     >
-      <ProductProvider>
-        <SearchProvider>
-          <PaymentProvider>
-            <Header />
-            <Outlet />
-          </PaymentProvider>
-        </SearchProvider>
-      </ProductProvider>
+      <UserProvider>
+        <ProductProvider>
+          <SearchProvider>
+            <PaymentProvider>
+              <Header />
+              <Outlet />
+            </PaymentProvider>
+          </SearchProvider>
+        </ProductProvider>
+      </UserProvider>
     </Box>
   );
 };

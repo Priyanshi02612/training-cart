@@ -60,6 +60,7 @@ const LoginPage = () => {
       const response = await login(loginData);
 
       localStorage.setItem('token', response.token);
+      localStorage.setItem('userId', response.data._id);
 
       setLoginData({ email: '', password: '' });
       toast({
@@ -92,6 +93,7 @@ const LoginPage = () => {
 
         const userData = await googleLogin(response.data);
         localStorage.setItem('token', userData.token);
+        localStorage.setItem('userId', userData.data._id);
 
         toast({
           title: userData.message,

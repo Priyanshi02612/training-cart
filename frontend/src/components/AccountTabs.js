@@ -9,12 +9,13 @@ import {
   Tabs,
   Text,
 } from '@chakra-ui/react';
-import React from 'react';
+import React, { useContext } from 'react';
 import { IoMdArrowDropright } from 'react-icons/io';
 import OrderPage from '../components/OrderPage';
 import Profile from '../components/Profile';
 import Addresses from '../components/Addresses';
 import Passwords from '../components/Passwords';
+import { UserContext } from '../context/UserContext';
 
 const AccountTabs = ({
   pages,
@@ -22,6 +23,7 @@ const AccountTabs = ({
   handleTabChange,
   handleLogOutUser,
 }) => {
+  const { user } = useContext(UserContext);
   return (
     <Tabs
       variant='enclosed'
@@ -38,7 +40,7 @@ const AccountTabs = ({
             gap='12px'
             width={{ base: '100%', md: '210px', lg: '300px' }}
           >
-            <Text>Welcome, User!</Text>
+            <Text>Welcome, {user?.lastname}!</Text>
 
             {pages.map((page, index) => (
               <Tab
@@ -76,11 +78,11 @@ const AccountTabs = ({
 
         <TabPanels bg='white' p='20px' flex='1'>
           <TabPanel>
-            <OrderPage />
+            <Profile />
           </TabPanel>
 
           <TabPanel>
-            <Profile />
+            <OrderPage />
           </TabPanel>
 
           <TabPanel>

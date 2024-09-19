@@ -1,5 +1,5 @@
 import { Box, Text } from '@chakra-ui/react';
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { FiUser } from 'react-icons/fi';
 import { GrMapLocation } from 'react-icons/gr';
 import { RiLock2Line } from 'react-icons/ri';
@@ -7,6 +7,7 @@ import { BsBoxSeam } from 'react-icons/bs';
 import { useNavigate } from 'react-router';
 import AccountAccordion from '../components/AccountAccordion';
 import AccountTabs from '../components/AccountTabs';
+import { UserContext } from '../context/UserContext';
 
 const pages = [
   {
@@ -33,6 +34,7 @@ const pages = [
 
 const MyAccount = () => {
   const navigate = useNavigate();
+  const { setUser } = useContext(UserContext);
 
   const [selectedTab, setSelectedTab] = useState(
     parseInt(localStorage.getItem('currentTab')) || 0
@@ -49,6 +51,7 @@ const MyAccount = () => {
   const handleLogOutUser = () => {
     localStorage.clear();
     navigate('/');
+    setUser(null);
   };
 
   return (

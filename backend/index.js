@@ -40,7 +40,9 @@ app.use('/health-check', (req, res) => {
 const productRouter = require('./routes/product.route');
 const categoryRouter = require('./routes/category.route');
 const authRouter = require('./routes/auth.route');
+const userRouter = require('./routes/user.route');
 
 app.use('/api/products', productRouter);
 app.use('/api/categories', categoryRouter);
 app.use('/api/auth', authRouter);
+app.use('/api/users', userRouter);
