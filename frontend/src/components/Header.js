@@ -31,7 +31,7 @@ const Header = () => {
   const navigate = useNavigate();
   const { onOpen, isOpen, onClose } = useDisclosure();
 
-  const { user } = useContext(UserContext);
+  const { user, userId } = useContext(UserContext);
   const { searchValue, setSearchValue } = useContext(SearchContext);
 
   const navigateToCarts = () => {
@@ -45,7 +45,7 @@ const Header = () => {
   };
 
   const navigateToProfile = () => {
-    if (user !== null) {
+    if (userId) {
       navigate(`/profile`);
     } else {
       navigate('/login');
@@ -101,7 +101,7 @@ const Header = () => {
           placement='bottom'
         >
           <Box cursor='pointer' onClick={navigateToProfile}>
-            {user !== null ? (
+            {userId ? (
               <Flex alignItems='center'>
                 <Icon as={HiOutlineUser} w='32px' h='32px' />
 
