@@ -40,7 +40,7 @@ const AccountTabs = ({
             gap='12px'
             width={{ base: '100%', md: '210px', lg: '300px' }}
           >
-            <Text>Welcome, {user?.lastname}!</Text>
+            <Text>Welcome, {user?.firstname}!</Text>
 
             {pages.map((page, index) => (
               <Tab

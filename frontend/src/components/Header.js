@@ -105,7 +105,7 @@ const Header = () => {
               <Flex alignItems='center'>
                 <Icon as={HiOutlineUser} w='32px' h='32px' />
 
-                <Text mb='0'>{user?.lastname}</Text>
+                <Text mb='0'>{user?.firstname}</Text>
               </Flex>
             ) : (
               <Button
