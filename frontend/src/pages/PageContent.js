@@ -87,20 +87,7 @@ const PageContent = () => {
           <Flex alignItems='center' justifyContent='center' w='100%' h='80vh'>
             <Spinner size='lg' />
           </Flex>
-        ) : filteredProducts.length > 0 ? (
-          <Box position='sticky' flex='1'>
-            <SimpleGrid
-              columns={{ base: '1', lg: '3', xl: '4', '2xl': '5' }}
-              spacing='2'
-              position='sticky'
-              className='product-container'
-            >
-              {filteredProducts?.map((product) => (
-                <Product product={product} key={product.id} />
-              ))}
-            </SimpleGrid>
-          </Box>
-        ) : (
+        ) : filteredProducts.length === 0 ? (
           <Flex
             alignItems='center'
             justifyContent='center'
@@ -117,6 +104,19 @@ const PageContent = () => {
 
             <Text fontSize='32px'>No data found!</Text>
           </Flex>
+        ) : (
+          <Box position='sticky' flex='1'>
+            <SimpleGrid
+              columns={{ base: '1', lg: '3', xl: '4', '2xl': '5' }}
+              spacing='2'
+              position='sticky'
+              className='product-container'
+            >
+              {filteredProducts?.map((product) => (
+                <Product product={product} key={product.id} />
+              ))}
+            </SimpleGrid>
+          </Box>
         )}
       </Flex>
     </Box>

@@ -1,5 +1,7 @@
 import { useToast } from '@chakra-ui/react';
-import { createContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { addToCart, removeFromCart } from '../services/product.service';
+import { UserContext } from './UserContext';
 
 export const ProductContext = createContext();
 
@@ -7,64 +9,41 @@ const ProductProvider = ({ children }) => {
   const [totalProducts, setTotalProducts] = useState(
     JSON.parse(localStorage.getItem('totalProducts')) || 0
   );
-  const [cartProducts, setCartProducts] = useState(
-    JSON.parse(localStorage.getItem('cartProducts')) || []
+  const [cart, setCart] = useState(
+    JSON.parse(localStorage.getItem('cart')) || []
   );
+
+  const { userId } = useContext(UserContext);
 
   const toast = useToast();
 
-  const onAddProductsToCart = (e, product, productCount) => {
+  const onAddProductsToCart = async (e, product, productCount) => {
     e.stopPropagation();
 
-    const existingProductIndex = cartProducts.findIndex(
-      (item) => item.id === product.id
-    );
-
-    if (existingProductIndex !== -1) {
-      const updatedCartProducts = cartProducts.map((item, index) =>
-        index === existingProductIndex
-          ? { ...item, productCount: item.productCount + productCount }
-          : item
-      );
-      setCartProducts(updatedCartProducts);
-    } else {
-      setCartProducts((prevCartProducts) => [
-        ...prevCartProducts,
-        { ...product, productCount },
-      ]);
+    try {
+      const response = await addToCart(product._id, productCount, userId);
+      setCart(response.data);
+      setTotalProducts(totalProducts + productCount);
+      showToast(response.message, 'success');
+    } catch (error) {
+      showToast(error.response.data.error, 'error');
     }
-
-    setTotalProducts(totalProducts + productCount);
   };
 
   useEffect(() => {
-    localStorage.setItem('cartProducts', JSON.stringify(cartProducts));
+    localStorage.setItem('cart', JSON.stringify(cart));
     localStorage.setItem('totalProducts', JSON.stringify(totalProducts));
-  }, [cartProducts, totalProducts]);
+  }, [cart, totalProducts]);
 
-  const handleRemoveProduct = (product, productCount) => {
-    const existingProductIndex = cartProducts.findIndex(
-      (item) => item.id === product.id
-    );
-    const updatedCartProducts = [...cartProducts];
-
-    if (existingProductIndex !== -1) {
-      const existingProduct = updatedCartProducts[existingProductIndex];
-      const newProductCount = existingProduct.productCount - productCount;
-      if (newProductCount <= 0) {
-        updatedCartProducts.splice(existingProductIndex, 1);
-      } else {
-        existingProduct.productCount = newProductCount;
-      }
-      setCartProducts(updatedCartProducts);
-    } else {
-      setCartProducts((prevCartProducts) => [
-        ...prevCartProducts,
-        { ...product, productCount },
-      ]);
+  const handleRemoveProduct = async (product, productCount) => {
+    try {
+      const response = await removeFromCart(product._id, userId);
+      setCart(response.data);
+      setTotalProducts(totalProducts - productCount);
+      showToast(response.message, 'success');
+    } catch (error) {
+      showToast(error.response.data.error, 'error');
     }
-
-    setTotalProducts(totalProducts - productCount);
   };
 
   const showToast = (title, status) => {
@@ -82,9 +61,9 @@ const ProductProvider = ({ children }) => {
       value={{
         totalProducts,
         onAddProductsToCart,
-        cartProducts,
         handleRemoveProduct,
-        showToast
+        showToast,
+        cart,
       }}
     >
       {children}

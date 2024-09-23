@@ -12,3 +12,17 @@ export const getAllProducts = async () => {
   return response.data;
 };
 
+//Add to cart
+export const addToCart = async (productId, productCount, userId) => {
+  const response = await axios.post(`/api/carts/${userId}`, {
+    productId,
+    productCount,
+  });
+  return response.data;
+};
+
+//Remove from cart
+export const removeFromCart = async (productId, userId) => {
+  const response = await axios.delete(`/api/carts/${productId}/${userId}`);
+  return response.data;
+};

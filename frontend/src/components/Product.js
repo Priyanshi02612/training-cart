@@ -16,9 +16,8 @@ import {
   Text,
 } from '@chakra-ui/react';
 
-const Product = (productData) => {
+const Product = ({ product }) => {
   const navigate = useNavigate();
-  const product = productData.product;
   const {
     incrementProductQuantity,
     decrementProductQuantity,

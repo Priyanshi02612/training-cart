@@ -1,17 +1,16 @@
-import { useContext, useState } from "react";
-import { ProductContext } from "../context/ProductContext";
-import { useNavigate } from "react-router-dom";
+import { useContext, useState } from 'react';
+import { ProductContext } from '../context/ProductContext';
+import { useNavigate } from 'react-router-dom';
 
 const useCount = (product) => {
   const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
-  const { onAddProductsToCart, cartProducts } = useContext(ProductContext);
-  const cartProductData = cartProducts.find(
-    (selectedProduct) => selectedProduct.id === product.id
+  const { onAddProductsToCart, cart } = useContext(ProductContext);
+  const cartProductData = cart?.find(
+    (selectedProduct) => selectedProduct.productId === product._id
   );
 
-  const isDisable =
-    product.stock - (cartProductData?.productCount || 0) < quantity;
+  const isDisable = product.stock - (cartProductData?.quantity || 0) < quantity;
 
   const isDecrementDisable = quantity === 1;
 

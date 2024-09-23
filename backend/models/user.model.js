@@ -11,6 +11,21 @@ const userSchema = new mongoose.Schema({
     type: String,
     enum: ['admin', 'user'],
   },
+  cart: {
+    type: [
+      {
+        productId: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: 'Product',
+        },
+        quantity: {
+          type: Number,
+          default: 1,
+        },
+      },
+    ],
+    default: [],
+  },
   created_at: { type: Date, default: Date.now },
   updated_at: { type: Date, default: Date.now },
 });
