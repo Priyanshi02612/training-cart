@@ -2,24 +2,40 @@ import { useToast } from '@chakra-ui/react';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { addToCart, removeFromCart } from '../services/product.service';
 import { UserContext } from './UserContext';
+import { getUsersCart } from '../services/user.service';
 
 export const ProductContext = createContext();
 
 const ProductProvider = ({ children }) => {
-  const [totalProducts, setTotalProducts] = useState(
-    JSON.parse(localStorage.getItem('totalProducts')) || 0
-  );
   const [cart, setCart] = useState(
     JSON.parse(localStorage.getItem('cart')) || []
+  );
+
+  const [totalProducts, setTotalProducts] = useState(
+    localStorage.getItem('totalProducts') || 0
   );
 
   const { userId } = useContext(UserContext);
 
   const toast = useToast();
 
-  const onAddProductsToCart = async (e, product, productCount) => {
-    e.stopPropagation();
+  useEffect(() => {
+    const fetchUsersCart = async () => {
+      try {
+        const response = await getUsersCart(userId);
+        setCart(response.data);
+        localStorage.setItem('cart', JSON.stringify(response.data));
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
+    if (userId) {
+      fetchUsersCart();
+    }
+  }, [userId]);
+
+  const onAddProductsToCart = async (product, productCount) => {
     try {
       const response = await addToCart(product._id, productCount, userId);
       setCart(response.data);
@@ -31,9 +47,14 @@ const ProductProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    localStorage.setItem('cart', JSON.stringify(cart));
-    localStorage.setItem('totalProducts', JSON.stringify(totalProducts));
-  }, [cart, totalProducts]);
+    if (userId) {
+      const total = cart.reduce((acc, item) => acc + item.quantity, 0);
+      setTotalProducts(total);
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      localStorage.setItem('totalProducts', totalProducts);
+    }
+  }, [cart, totalProducts, userId]);
 
   const handleRemoveProduct = async (product, productCount) => {
     try {
@@ -64,6 +85,8 @@ const ProductProvider = ({ children }) => {
         handleRemoveProduct,
         showToast,
         cart,
+        setTotalProducts,
+        setCart,
       }}
     >
       {children}

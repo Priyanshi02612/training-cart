@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router';
 import AccountAccordion from '../components/AccountAccordion';
 import AccountTabs from '../components/AccountTabs';
 import { UserContext } from '../context/UserContext';
+import { ProductContext } from '../context/ProductContext';
 
 const pages = [
   {
@@ -35,6 +36,7 @@ const pages = [
 const MyAccount = () => {
   const navigate = useNavigate();
   const { setUser } = useContext(UserContext);
+  const { setTotalProducts, setCart } = useContext(ProductContext);
 
   const [selectedTab, setSelectedTab] = useState(
     parseInt(localStorage.getItem('currentTab')) || 0
@@ -52,6 +54,8 @@ const MyAccount = () => {
     localStorage.clear();
     navigate('/');
     setUser(null);
+    setTotalProducts(0);
+    setCart([]);
   };
 
   return (

@@ -28,14 +28,12 @@ const useCount = (product) => {
     setQuantity(1);
   };
 
-  const addToCartHandler = (e) => {
-    e.stopPropagation();
-    onAddProductsToCart(e, product, quantity);
+  const addToCartHandler = () => {
+    onAddProductsToCart(product, quantity);
     resetQuantity();
   };
 
-  const handleBuyNow = (e) => {
-    e.stopPropagation();
+  const handleBuyNow = () => {
     if (quantity !== 0) {
       navigate('/cartpage', { state: { product, quantity } });
     }
