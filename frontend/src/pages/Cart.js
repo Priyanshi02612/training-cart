@@ -4,17 +4,14 @@ import { ProductContext } from '../context/ProductContext';
 import cartEmpty from '../assets/preview.png';
 import { Box, Button, Flex, Image, Text } from '@chakra-ui/react';
 import { SearchContext } from '../context/SearchContext';
-import useFetchData from '../hook/useFetchData';
-import { getAllProducts } from '../services/product.service';
 import CartProductDetails from '../components/CartProductDetails';
 
 const Cart = () => {
   const navigate = useNavigate();
   const { handleRemoveProduct, cart } = useContext(ProductContext);
-  const { data: products } = useFetchData(getAllProducts);
   const [addedCartProducts, setAddedCartProducts] = useState([]);
   const [totalAmount, setTotalAmount] = useState(0);
-  const { searchValue } = useContext(SearchContext);
+  const { searchValue, products } = useContext(SearchContext);
   const { state } = useLocation();
 
   const calculateTotalAmount = (products) => {

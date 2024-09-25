@@ -26,3 +26,23 @@ export const removeFromCart = async (productId, userId) => {
   const response = await axios.delete(`/api/carts/${productId}/${userId}`);
   return response.data;
 };
+
+//Get wishlist's products
+export const getWishList = async (userId) => {
+  const response = await axios.get(`/api/wishLists/${userId}`);
+  return response.data;
+};
+
+//Add to wishlist
+export const addToWishList = async (productId, userId) => {
+  const response = await axios.post(`/api/wishLists/${userId}`, {
+    productId,
+  });
+  return response.data;
+};
+
+//Remove from wishlist
+export const removeFromWishList = async (productId, userId) => {
+  const response = await axios.delete(`/api/wishLists/${productId}/${userId}`);
+  return response.data;
+};

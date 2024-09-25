@@ -1,6 +1,10 @@
 import { useToast } from '@chakra-ui/react';
 import { createContext, useContext, useEffect, useState } from 'react';
-import { addToCart, removeFromCart } from '../services/product.service';
+import {
+  addToCart,
+  getWishList,
+  removeFromCart,
+} from '../services/product.service';
 import { UserContext } from './UserContext';
 import { getUsersCart } from '../services/user.service';
 
@@ -14,6 +18,8 @@ const ProductProvider = ({ children }) => {
   const [totalProducts, setTotalProducts] = useState(
     localStorage.getItem('totalProducts') || 0
   );
+
+  const [wishList, setWishList] = useState();
 
   const { userId } = useContext(UserContext);
 
@@ -32,6 +38,17 @@ const ProductProvider = ({ children }) => {
 
     if (userId) {
       fetchUsersCart();
+    }
+  }, [userId]);
+
+  useEffect(() => {
+    const fetchWishList = async () => {
+      const response = await getWishList(userId);
+      setWishList(response.data);
+    };
+
+    if (userId) {
+      fetchWishList();
     }
   }, [userId]);
 
@@ -87,6 +104,8 @@ const ProductProvider = ({ children }) => {
         cart,
         setTotalProducts,
         setCart,
+        wishList,
+        setWishList,
       }}
     >
       {children}

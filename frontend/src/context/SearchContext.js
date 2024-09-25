@@ -54,6 +54,7 @@ const SearchProvider = ({ children }) => {
   return (
     <SearchContext.Provider
       value={{
+        products,
         selectedCategory,
         handleCategoryChange,
         filteredProducts,

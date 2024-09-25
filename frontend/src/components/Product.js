@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaPlus, FaMinus, FaShoppingCart, FaShoppingBag } from 'react-icons/fa';
 import useCount from '../hook/useCount';
@@ -17,6 +17,8 @@ import {
 } from '@chakra-ui/react';
 import { UserContext } from '../context/UserContext';
 import LoginModal from './LoginModal';
+import { FcLikePlaceholder, FcLike } from 'react-icons/fc';
+import useWishList from '../hook/useWishList';
 
 const Product = ({ product }) => {
   const navigate = useNavigate();
@@ -29,14 +31,31 @@ const Product = ({ product }) => {
     quantity,
     isDecrementDisable,
   } = useCount(product);
+  const { addToWishlist, removeFromWishlist, wishList } = useWishList();
+
   const { userId } = useContext(UserContext);
   const [loginModal, setLoginModal] = useState(false);
   const [adding, setAdding] = useState(false);
 
-  const navigateToProductDetails = () => {
-    navigate(`/products/:${product.title}`, {
-      state: { product },
-    });
+  const [addedToWishlist, setAddedToWishlist] = useState(false);
+
+  useEffect(() => {
+    setAddedToWishlist(wishList.includes(product._id));
+  }, [wishList, product._id]);
+
+  const handleAddToWishList = () => {
+    if (!userId) {
+      setLoginModal(true);
+      return;
+    }
+
+    if (addedToWishlist) {
+      removeFromWishlist(product._id);
+      setAddedToWishlist(false);
+    } else {
+      addToWishlist(product._id);
+      setAddedToWishlist(true);
+    }
   };
 
   const handleAddToCartClick = () => {
@@ -52,6 +71,12 @@ const Product = ({ product }) => {
     setAdding(false);
   };
 
+  const navigateToProductDetails = () => {
+    navigate(`/products/:${product.title}`, {
+      state: { product },
+    });
+  };
+
   return (
     <>
       <Card
@@ -65,7 +90,17 @@ const Product = ({ product }) => {
               alt='...'
               w={{ base: '40%', md: '35%', lg: '100%' }}
               h={{ base: '40%', md: 'auto' }}
+              position='relative'
               onClick={() => navigateToProductDetails()}
+            />
+
+            <Icon
+              as={addedToWishlist ? FcLike : FcLikePlaceholder}
+              position='absolute'
+              w='24px'
+              h='24px'
+              cursor='pointer'
+              onClick={handleAddToWishList}
             />
 
             <Flex flexDir='column' justifyContent='center'>

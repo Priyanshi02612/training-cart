@@ -42,9 +42,11 @@ const categoryRouter = require('./routes/category.route');
 const authRouter = require('./routes/auth.route');
 const userRouter = require('./routes/user.route');
 const cartRouter = require('./routes/cart.route');
+const wishListRouter = require('./routes/wishlist.route');
 
 app.use('/api/products', productRouter);
 app.use('/api/categories', categoryRouter);
 app.use('/api/auth', authRouter);
 app.use('/api/users', userRouter);
 app.use('/api/carts', cartRouter);
+app.use('/api/wishlists', wishListRouter);

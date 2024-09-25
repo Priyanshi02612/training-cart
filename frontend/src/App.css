@@ -54,3 +54,8 @@ body {
     height: 64px !important;
   }
 }
+
+.wishlist-table td,
+.wishlist-table th {
+  padding: 8px 12px;
+}
