@@ -142,7 +142,7 @@ const Header = () => {
               fontWeight='500'
               position='absolute'
               top='16px'
-              right={{ base: '-12px', lg: '40px' }}
+              right={{ base: '-10px', lg: '-2px', xl: '40px' }}
               transform='translate(-50%,-50%)'
             >
               {totalProducts}
