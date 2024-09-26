@@ -14,7 +14,7 @@ import {
   useToast,
 } from '@chakra-ui/react';
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { getCurrentUser } from '../services/user.service';
 import logo from '../assets/logo_2.png';
 import { resetPassword } from '../services/auth.service';
@@ -27,6 +27,8 @@ const ResetPassword = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [resettingPassword, setResettingPassword] = useState(false);
   const [showPasswords, setShowPasswords] = useState(false);
+
+  const navigate = useNavigate();
 
   const toast = useToast();
 
@@ -69,6 +71,8 @@ const ResetPassword = () => {
     try {
       const response = await resetPassword(password, userId);
       showToast(response.message, 'success');
+
+      navigate('/login');
     } catch (error) {
       showToast(error.response.data.error, 'error');
     } finally {
