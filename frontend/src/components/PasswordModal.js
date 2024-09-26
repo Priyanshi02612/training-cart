@@ -1,9 +1,7 @@
 import {
   Box,
   Button,
-  Checkbox,
   FormControl,
-  FormHelperText,
   FormLabel,
   Image,
   Input,
@@ -12,37 +10,35 @@ import {
   ModalContent,
   ModalHeader,
   ModalOverlay,
+  Text,
 } from '@chakra-ui/react';
 import React, { useState } from 'react';
 import logo from '../assets/logo_2.png';
+import { forgotPassword } from '../services/auth.service';
 
 const PasswordModal = ({ passwordModal, setPasswordModal, showToast }) => {
-  const [showPasswords, setShowPasswords] = useState(false);
-  const [data, setData] = useState({
-    email: '',
-    newPassword: '',
-    repeatPassword: '',
-  });
+  const [email, setEmail] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleUpdatePassword = () => {
-    const { email, newPassword, repeatPassword } = data;
+  const handleSendEmail = async () => {
+    setSubmitting(true);
 
-    if (!email || !newPassword || !repeatPassword) {
-      return showToast('Please fill all the fields!', 'error');
+    if (!email) {
+      showToast('Please enter your email.', 'error');
+      setSubmitting(false);
+      return;
     }
 
-    if (newPassword.length < 6) {
-      return showToast(
-        'Password must be at least 6 characters long!',
-        'warning'
-      );
+    try {
+      const response = await forgotPassword(email);
+      showToast(response.message, 'success');
+      setEmail('');
+    } catch (error) {
+      showToast(error.response.data.error, 'error');
+    } finally {
+      setSubmitting(false);
+      setPasswordModal(false);
     }
-
-    if (newPassword !== repeatPassword) {
-      return showToast('Passwords do not match!', 'error');
-    }
-
-    setPasswordModal(false);
   };
 
   return (
@@ -54,8 +50,13 @@ const PasswordModal = ({ passwordModal, setPasswordModal, showToast }) => {
           <Image src={logo} w='18%' h='18%' mx='auto' />
 
           <ModalHeader textAlign='center' pt='0'>
-            Update your password
+            Forgot your password?
           </ModalHeader>
+
+          <Text textAlign='center' pt='0' fontSize='14px'>
+            Enter your email address associated with your account and we'll send
+            you a link to reset your password.
+          </Text>
 
           <FormControl>
             <FormLabel>Enter Email:</FormLabel>
@@ -63,46 +64,9 @@ const PasswordModal = ({ passwordModal, setPasswordModal, showToast }) => {
             <Input
               type='text'
               placeholder='Enter email'
-              value={data.email}
-              onChange={(e) => setData({ ...data, email: e.target.value })}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
-          </FormControl>
-
-          <FormControl>
-            <FormLabel mt='12px'>Enter new password:</FormLabel>
-
-            <Input
-              type={showPasswords ? 'text' : 'password'}
-              placeholder='Enter password'
-              value={data.newPassword}
-              onChange={(e) =>
-                setData({ ...data, newPassword: e.target.value })
-              }
-            />
-
-            <FormHelperText
-              textAlign='start'
-              fontSize={{ base: '12px', md: '14px' }}
-            >
-              Passwords must be at least 6 characters.
-            </FormHelperText>
-          </FormControl>
-
-          <FormControl>
-            <FormLabel mt='12px'>Re-enter new password:</FormLabel>
-
-            <Input
-              type={showPasswords ? 'text' : 'password'}
-              placeholder='Re-enter password'
-              value={data.repeatPassword}
-              onChange={(e) =>
-                setData({ ...data, repeatPassword: e.target.value })
-              }
-            />
-
-            <Checkbox onChange={() => setShowPasswords(!showPasswords)}>
-              Show passwords!
-            </Checkbox>
           </FormControl>
 
           <Box textAlign='center'>
@@ -113,9 +77,10 @@ const PasswordModal = ({ passwordModal, setPasswordModal, showToast }) => {
               letterSpacing='2px'
               _hover={{ backgroundColor: '#463f3f' }}
               borderRadius='0'
-              onClick={handleUpdatePassword}
+              isLoading={submitting}
+              onClick={handleSendEmail}
             >
-              Update
+              Submit
             </Button>
           </Box>
         </ModalBody>

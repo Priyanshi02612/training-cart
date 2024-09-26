@@ -1,6 +1,15 @@
 const UserModel = require('../models/user.model');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const nodemailer = require('nodemailer');
+
+const transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: process.env.APP_USER,
+    pass: process.env.APP_PASSWORD,
+  },
+});
 
 class AuthController {
   register = async (req, res) => {
@@ -146,6 +155,80 @@ class AuthController {
         success: false,
         error: 'Error while logining user!',
       });
+    }
+  };
+
+  forgotPassword = async (req, res) => {
+    try {
+      const { email } = req.body;
+
+      const existUser = await UserModel.findOne({ email });
+
+      if (!existUser) {
+        return res.status(404).json({
+          success: false,
+          error: 'User does not exist with this email!',
+        });
+      }
+
+      const payload = { email };
+      const secret = process.env.JWT_SECRET_KEY;
+      const options = { expiresIn: process.env.JWTExpires };
+
+      const token = jwt.sign(payload, secret, options);
+
+      const resetLink = `${process.env.FRONTEND_URL}/reset-password/${existUser._id}/${token}`;
+
+      await transporter.sendMail({
+        from: process.env.APP_USER,
+        to: email,
+        subject: 'Password Reset Request',
+        text: `You requested a password reset. Click the link below to reset your password:\n\n${resetLink}`,
+      });
+
+      res.status(200).json({
+        success: true,
+        message: 'Password reset link sent to your email!',
+      });
+    } catch (error) {
+      res.status(500).json({ error: 'Internal server error.' });
+    }
+  };
+
+  resetPassword = async (req, res) => {
+    try {
+      const { userId, password } = req.body;
+
+      const user = await UserModel.findById({ _id: userId });
+
+      if (!user) {
+        return res.status(404).json({
+          success: false,
+          error: 'User not found!',
+        });
+      }
+
+      const salt = bcrypt.genSaltSync(10);
+      const hash = bcrypt.hashSync(password, salt);
+
+      await UserModel.findByIdAndUpdate(
+        {
+          _id: userId,
+        },
+        {
+          password: hash,
+        },
+        { new: true }
+      );
+
+      res.status(200).json({
+        success: true,
+        message: 'Your password has been successfully updated!',
+      });
+    } catch (error) {
+      return res
+        .status(500)
+        .json({ success: false, error: 'Internal server error!' });
     }
   };
 }

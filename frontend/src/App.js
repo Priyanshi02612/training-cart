@@ -10,6 +10,7 @@ import RegisterPage from './pages/RegisterPage';
 import WishList from './pages/WishList';
 import SingleProduct from './pages/SingleProduct';
 import MyAccount from './pages/MyAccount';
+import ResetPassword from './pages/ResetPassword';
 
 axios.defaults.baseURL = API_BASE_URL;
 
@@ -26,6 +27,10 @@ function App() {
         </Route>
         <Route path='/login' element={<LoginPage />} />
         <Route path='/register' element={<RegisterPage />} />
+        <Route
+          path='/reset-password/:userId/:token'
+          element={<ResetPassword />}
+        />
       </Routes>
     </BrowserRouter>
   );
