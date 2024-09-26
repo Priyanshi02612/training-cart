@@ -11,13 +11,13 @@ import {
   InputGroup,
   InputRightElement,
   Text,
+  useToast,
 } from '@chakra-ui/react';
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import logo from '../assets/logo_2.png';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useNavigate } from 'react-router';
-import { register } from '../services/auth.service';
-import { ProductContext } from '../context/ProductContext';
+import { register } from '../services/auth.service';  
 
 const RegisterPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -27,9 +27,19 @@ const RegisterPage = () => {
     password: '',
   });
   const [registeringUser, setRegisteringUser] = useState(false);
-  const { showToast } = useContext(ProductContext);
-
   const navigate = useNavigate();
+
+  const toast = useToast();
+
+  const showToast = (title, status) => {
+    toast({
+      title: title,
+      status: status,
+      duration: 3000,
+      isClosable: true,
+      position: 'bottom',
+    });
+  };
 
   const handleRegisterUser = async () => {
     try {

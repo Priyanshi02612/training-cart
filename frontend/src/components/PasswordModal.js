@@ -13,19 +13,16 @@ import {
   ModalHeader,
   ModalOverlay,
 } from '@chakra-ui/react';
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import logo from '../assets/logo_2.png';
-import { ProductContext } from '../context/ProductContext';
 
-const PasswordModal = ({ passwordModal, setPasswordModal }) => {
+const PasswordModal = ({ passwordModal, setPasswordModal, showToast }) => {
   const [showPasswords, setShowPasswords] = useState(false);
   const [data, setData] = useState({
     email: '',
     newPassword: '',
     repeatPassword: '',
   });
-
-  const { showToast } = useContext(ProductContext);
 
   const handleUpdatePassword = () => {
     const { email, newPassword, repeatPassword } = data;

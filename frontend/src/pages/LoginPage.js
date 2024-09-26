@@ -11,8 +11,9 @@ import {
   InputGroup,
   InputRightElement,
   Text,
+  useToast,
 } from '@chakra-ui/react';
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import logo from '../assets/logo_2.png';
 import { FcGoogle } from 'react-icons/fc';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
@@ -21,7 +22,6 @@ import PasswordModal from '../components/PasswordModal';
 import { googleLogin, login } from '../services/auth.service';
 import { useGoogleLogin } from '@react-oauth/google';
 import axios from 'axios';
-import { ProductContext } from '../context/ProductContext';
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -29,9 +29,20 @@ const LoginPage = () => {
   const [loginData, setLoginData] = useState({ email: '', password: '' });
   const [loginingUser, setLoginingUser] = useState(false);
   const [logining, setLogining] = useState(false);
-  const { showToast } = useContext(ProductContext);
 
   const navigate = useNavigate();
+
+  const toast = useToast();
+
+  const showToast = (title, status) => {
+    toast({
+      title: title,
+      status: status,
+      duration: 3000,
+      isClosable: true,
+      position: 'bottom',
+    });
+  };
 
   const handleLoginUser = async () => {
     try {
@@ -192,6 +203,7 @@ const LoginPage = () => {
           <PasswordModal
             passwordModal={passwordModal}
             setPasswordModal={setPasswordModal}
+            showToast={showToast}
           />
 
           <Button
