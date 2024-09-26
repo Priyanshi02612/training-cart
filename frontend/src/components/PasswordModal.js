@@ -12,10 +12,10 @@ import {
   ModalContent,
   ModalHeader,
   ModalOverlay,
-  useToast,
 } from '@chakra-ui/react';
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import logo from '../assets/logo_2.png';
+import { ProductContext } from '../context/ProductContext';
 
 const PasswordModal = ({ passwordModal, setPasswordModal }) => {
   const [showPasswords, setShowPasswords] = useState(false);
@@ -25,36 +25,24 @@ const PasswordModal = ({ passwordModal, setPasswordModal }) => {
     repeatPassword: '',
   });
 
-  const toast = useToast();
+  const { showToast } = useContext(ProductContext);
 
   const handleUpdatePassword = () => {
     const { email, newPassword, repeatPassword } = data;
 
     if (!email || !newPassword || !repeatPassword) {
-      return toast({
-        title: 'Please all the fields!',
-        status: 'error',
-        duration: 2000,
-        isClosable: true,
-      });
+      return showToast('Please fill all the fields!', 'error');
     }
 
     if (newPassword.length < 6) {
-      return toast({
-        title: 'Password must be at least 6 characters long!',
-        status: 'warning',
-        duration: 2000,
-        isClosable: true,
-      });
+      return showToast(
+        'Password must be at least 6 characters long!',
+        'warning'
+      );
     }
 
     if (newPassword !== repeatPassword) {
-      return toast({
-        title: 'Passwords do not match!',
-        status: 'error',
-        duration: 2000,
-        isClosable: true,
-      });
+      return showToast('Passwords do not match!', 'error');
     }
 
     setPasswordModal(false);

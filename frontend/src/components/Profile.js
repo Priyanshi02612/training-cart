@@ -7,9 +7,9 @@ import {
   FormLabel,
   Input,
   Text,
-  useToast,
 } from '@chakra-ui/react';
 import { updateUser } from '../services/user.service';
+import { ProductContext } from '../context/ProductContext';
 
 const Profile = () => {
   const { user, setUser } = useContext(UserContext);
@@ -23,7 +23,7 @@ const Profile = () => {
 
   const [updatingUser, setUpdatingUser] = useState(false);
 
-  const toast = useToast();
+  const { showToast } = useContext(ProductContext);
 
   useEffect(() => {
     if (user) {
@@ -43,19 +43,9 @@ const Profile = () => {
       const response = await updateUser(user?._id, formData);
       setUser(response.data);
 
-      toast({
-        title: response.message,
-        status: 'success',
-        duration: 2000,
-        isClosable: true,
-      });
+      showToast(response.message, 'success');
     } catch (error) {
-      toast({
-        title: error.response.data.error,
-        status: 'error',
-        duration: 2000,
-        isClosable: true,
-      });
+      showToast(error.response.data.error, 'error');
     } finally {
       setUpdatingUser(false);
     }

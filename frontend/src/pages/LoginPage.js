@@ -11,9 +11,8 @@ import {
   InputGroup,
   InputRightElement,
   Text,
-  useToast,
 } from '@chakra-ui/react';
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import logo from '../assets/logo_2.png';
 import { FcGoogle } from 'react-icons/fc';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
@@ -22,6 +21,7 @@ import PasswordModal from '../components/PasswordModal';
 import { googleLogin, login } from '../services/auth.service';
 import { useGoogleLogin } from '@react-oauth/google';
 import axios from 'axios';
+import { ProductContext } from '../context/ProductContext';
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -29,9 +29,9 @@ const LoginPage = () => {
   const [loginData, setLoginData] = useState({ email: '', password: '' });
   const [loginingUser, setLoginingUser] = useState(false);
   const [logining, setLogining] = useState(false);
+  const { showToast } = useContext(ProductContext);
 
   const navigate = useNavigate();
-  const toast = useToast();
 
   const handleLoginUser = async () => {
     try {
@@ -40,21 +40,14 @@ const LoginPage = () => {
       const { email, password } = loginData;
 
       if (!email || !password) {
-        return toast({
-          title: 'Please fill all fields!',
-          status: 'error',
-          isClosable: true,
-          duration: 2000,
-        });
+        return showToast('Please fill all the fields!', 'error');
       }
 
       if (password.length < 6) {
-        return toast({
-          title: 'Password must be at least 6 characters!',
-          status: 'warning',
-          isClosable: true,
-          duration: 2000,
-        });
+        return showToast(
+          'Password must be at least 6 characters long!',
+          'warning'
+        );
       }
 
       const response = await login(loginData);
@@ -63,12 +56,7 @@ const LoginPage = () => {
       localStorage.setItem('userId', response.data._id);
 
       setLoginData({ email: '', password: '' });
-      toast({
-        title: response.message,
-        status: 'success',
-        isClosable: true,
-        duration: 2000,
-      });
+      showToast(response.message, 'success');
 
       navigate('/');
     } catch (error) {
@@ -95,21 +83,11 @@ const LoginPage = () => {
         localStorage.setItem('token', userData.token);
         localStorage.setItem('userId', userData.data._id);
 
-        toast({
-          title: userData.message,
-          status: 'success',
-          duration: 2000,
-          isClosable: true,
-        });
+        showToast(userData.message, 'success');
 
         navigate('/');
       } catch (error) {
-        toast({
-          title: error.response.data.error,
-          status: 'error',
-          duration: 2000,
-          isClosable: true,
-        });
+        showToast(error.response.data.error, 'error');
       } finally {
         setLogining(false);
       }

@@ -13,9 +13,9 @@ import {
   SimpleGrid,
   Spinner,
   Text,
-  useToast,
 } from '@chakra-ui/react';
 import CategoryBar from '../components/CategoryBar';
+import { ProductContext } from '../context/ProductContext';
 
 const PageContent = () => {
   const {
@@ -31,16 +31,10 @@ const PageContent = () => {
     searchValue,
     setSearchValue,
   } = useContext(SearchContext);
-
-  const toast = useToast();
+  const { showToast } = useContext(ProductContext);
 
   if (error) {
-    toast({
-      title: 'Error',
-      status: 'error',
-      isClosable: true,
-      duration: 2000,
-    });
+    return showToast('Error', 'error');
   }
 
   return (

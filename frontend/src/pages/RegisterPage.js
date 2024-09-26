@@ -11,13 +11,13 @@ import {
   InputGroup,
   InputRightElement,
   Text,
-  useToast,
 } from '@chakra-ui/react';
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import logo from '../assets/logo_2.png';
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useNavigate } from 'react-router';
 import { register } from '../services/auth.service';
+import { ProductContext } from '../context/ProductContext';
 
 const RegisterPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -27,9 +27,9 @@ const RegisterPage = () => {
     password: '',
   });
   const [registeringUser, setRegisteringUser] = useState(false);
+  const { showToast } = useContext(ProductContext);
 
   const navigate = useNavigate();
-  const toast = useToast();
 
   const handleRegisterUser = async () => {
     try {
@@ -38,41 +38,27 @@ const RegisterPage = () => {
       const { email, contact, password } = registerData;
 
       if (!email || !contact || !password) {
-        return toast({
-          title: 'Please fill all the fields',
-          status: 'error',
-          isClosable: true,
-          duration: 2000,
-        });
+        return showToast('Please fill all fields!', 'error');
       }
 
       if (contact.length !== 10) {
-        return toast({
-          title: 'Invalid contact!',
-          status: 'error',
-          isClosable: true,
-          duration: 2000,
-        });
+        return showToast(
+          'Invalid contact number! Please enter a 10-digit number.',
+          'error'
+        );
       }
 
       if (password.length < 6) {
-        return toast({
-          title: 'Password must be at least 6 characters!',
-          status: 'warning',
-          isClosable: true,
-          duration: 2000,
-        });
+        return showToast(
+          'Password must be at least 6 characters long!',
+          'waring'
+        );
       }
 
       const response = await register(registerData);
 
       setRegisterData({ email: '', contact: '', password: '' });
-      toast({
-        title: response.message,
-        status: 'success',
-        isClosable: true,
-        duration: 2000,
-      });
+      showToast(response.message, 'success');
 
       navigate('/login');
     } catch (error) {
@@ -82,11 +68,11 @@ const RegisterPage = () => {
     }
   };
 
-    const handleKeyPress = (event) => {
-      if (event.key === 'Enter') {
-        handleRegisterUser();
-      }
-    };
+  const handleKeyPress = (event) => {
+    if (event.key === 'Enter') {
+      handleRegisterUser();
+    }
+  };
 
   return (
     <Flex alignItems='center' justifyContent='center' h='100vh'>
