@@ -25,14 +25,14 @@ const LoginModal = ({ loginModal, setLoginModal, setAdding }) => {
           alignItems='center'
           justifyContent='center'
           flexDir='column'
-          gap='40px'
+          gap='4px'
           p='32px 60px !important'
           bg='#f3f3f3'
           borderRadius='20px'
           boxShadow='lg'
         >
           <Text fontSize='20px' fontWeight='600' textAlign='center'>
-            You need to be logged in to add products to your cart.
+            Log in to start collecting your favorite products.
           </Text>
 
           <Flex gap='20px'>
