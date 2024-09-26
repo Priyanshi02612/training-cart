@@ -42,14 +42,18 @@ const ProductProvider = ({ children }) => {
   }, [userId]);
 
   useEffect(() => {
+    if (!userId) return;
+
     const fetchWishList = async () => {
-      const response = await getWishList(userId);
-      setWishList(response.data);
+      try {
+        const response = await getWishList(userId);
+        setWishList(response.data);
+      } catch (error) {
+        console.log(error);
+      }
     };
 
-    if (userId) {
-      fetchWishList();
-    }
+    fetchWishList();
   }, [userId]);
 
   const onAddProductsToCart = async (product, productCount) => {

@@ -13,16 +13,20 @@ const useWishList = () => {
   const [removing, setRemoving] = useState(false);
 
   useEffect(() => {
-    const productsData = products.filter((product) => {
-      const productInWishList = wishList.find((item) => item === product._id);
-      if (productInWishList) {
-        return products.find((product) => product._id === productInWishList);
-      }
-      return productInWishList;
-    });
+    if (userId) {
+      const productsData = products.filter((product) => {
+        const productInWishList = wishList?.find(
+          (item) => item === product._id
+        );
+        if (productInWishList) {
+          return products.find((product) => product._id === productInWishList);
+        }
+        return productInWishList;
+      });
 
-    setWishListProducts(productsData);
-  }, [products, wishList]);
+      setWishListProducts(productsData);
+    }
+  }, [products, wishList, userId]);
 
   const addToWishlist = async (productId) => {
     if (!userId) return showToast('You are not logged in!', 'error');

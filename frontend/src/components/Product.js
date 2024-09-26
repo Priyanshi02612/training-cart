@@ -40,7 +40,7 @@ const Product = ({ product }) => {
   const [addedToWishlist, setAddedToWishlist] = useState(false);
 
   useEffect(() => {
-    setAddedToWishlist(wishList.includes(product._id));
+    setAddedToWishlist(wishList?.includes(product._id));
   }, [wishList, product._id]);
 
   const handleAddToWishList = () => {

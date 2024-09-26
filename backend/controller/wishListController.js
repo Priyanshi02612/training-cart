@@ -16,7 +16,10 @@ class wishListController {
       const userId = req.params.id;
 
       const wishlistData = await wishListModel.findOne({ userId });
-      res.json({ success: true, data: wishlistData.wishList });
+
+      if (wishlistData) {
+        return res.json({ success: true, data: wishlistData.wishList });
+      }
     } catch (error) {
       res.status(500).json({ success: false, error: 'Internal server error!' });
     }
