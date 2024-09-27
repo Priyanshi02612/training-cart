@@ -6,7 +6,24 @@ const userSchema = new mongoose.Schema({
   email: String,
   contact: Number,
   password: String,
-  address: String,
+  address: {
+    type: [
+      {
+        street: String,
+        landmark: String,
+        area: String,
+        city: String,
+        state: String,
+        country: String,
+        pincode: Number,
+        type: {
+          type: String,
+          enum: ['home', 'work'],
+        },
+      },
+    ],
+    default: [],
+  },
   role: {
     type: String,
     enum: ['admin', 'user'],

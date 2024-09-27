@@ -56,6 +56,59 @@ class UserController {
       res.status(500).json({ success: false, error: 'Internal server error.' });
     }
   };
+
+  updateAddress = async (req, res) => {
+    try {
+      const userId = req.params.userId;
+      const newAddress = req.body.address;
+
+      const existUser = await UserModel.findById({ _id: userId });
+      if (!existUser) {
+        return res
+          .status(404)
+          .json({ success: false, error: 'User not found.' });
+      }
+
+      existUser.address.push(newAddress);
+      await existUser.save();
+
+      res.json({
+        success: true,
+        data: existUser,
+        message: 'Address updated successfully!',
+      });
+    } catch (error) {
+      res.status(500).json({ success: false, error: 'Internal server error.' });
+    }
+  };
+
+  deleteAddress = async (req, res) => {
+    try {
+      const userId = req.params.userId;
+      const addressId = req.params.addressId;
+
+      const existUser = await UserModel.findById({ _id: userId });
+      if (!existUser) {
+        return res
+          .status(404)
+          .json({ success: false, error: 'User not found.' });
+      }
+
+      existUser.address = existUser.address.filter(
+        (address) => address._id.toString() !== addressId
+      );
+
+      await existUser.save();
+
+      return res.json({
+        success: true,
+        data: existUser,
+        message: 'Address removed successfully!',
+      });
+    } catch (error) {
+      res.status(500).json({ success: false, error: 'Internal server error.' });
+    }
+  };
 }
 
 module.exports = new UserController();
