@@ -100,7 +100,7 @@ const Addresses = () => {
       >
         <Icon as={MdOutlineAddHome} w='24px' h='24px' />
 
-        <Text mb='0'>Add New Address</Text>
+        <Text mb='0'>Add Address</Text>
       </Button>
 
       <AddressModal
@@ -112,34 +112,48 @@ const Addresses = () => {
         updating={updating}
       />
 
-      <Box mt='20px'>
-        {user?.address?.map((address, index) => (
-          <Card key={index} mt='12px' p='12px' bg='#f3f3f3'>
-            <Flex justifyContent='space-between' alignItems='center'>
-              <Text fontSize='20px' fontWeight='500' mb='0'>
-                {user?.address?.length > 1 ? `Address ${index + 1}` : 'Address'}
-              </Text>
+      {user?.address?.length > 0 ? (
+        <Box mt='20px'>
+          {user?.address?.map((address, index) => (
+            <Card key={index} mt='12px' p='12px' bg='#f3f3f3'>
+              <Flex justifyContent='space-between' alignItems='center'>
+                <Text fontSize='20px' fontWeight='500' mb='0'>
+                  {user?.address?.length > 1
+                    ? `Address ${index + 1}`
+                    : 'Address'}
+                </Text>
 
-              {deleting && addressId === address._id ? (
-                <Spinner size='xs' />
-              ) : (
-                <Icon
-                  as={FaTrash}
-                  opacity='0.2'
-                  _hover={{ opacity: 1 }}
-                  cursor='pointer'
-                  onClick={() => {
-                    setAddressId(address._id);
-                    handleDeleteAddress(address._id);
-                  }}
-                />
-              )}
-            </Flex>
+                {deleting && addressId === address._id ? (
+                  <Spinner size='xs' />
+                ) : (
+                  <Icon
+                    as={FaTrash}
+                    opacity='0.2'
+                    _hover={{ opacity: 1 }}
+                    cursor='pointer'
+                    onClick={() => {
+                      setAddressId(address._id);
+                      handleDeleteAddress(address._id);
+                    }}
+                  />
+                )}
+              </Flex>
 
-            <SingleAddress address={address} />
-          </Card>
-        ))}
-      </Box>
+              <SingleAddress address={address} />
+            </Card>
+          ))}
+        </Box>
+      ) : (
+        user?.address?.length === 0 && (
+          <Text
+            mt='40px'
+            color='gray.500'
+            textAlign='center'
+          >
+            You haven't add your address yet.
+          </Text>
+        )
+      )}
     </Box>
   );
 };
