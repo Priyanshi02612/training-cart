@@ -14,7 +14,6 @@ import {
   Button,
   Icon,
   Text,
-  Box,
 } from '@chakra-ui/react';
 import React, { useEffect, useState } from 'react';
 import { BiCurrentLocation } from 'react-icons/bi';
