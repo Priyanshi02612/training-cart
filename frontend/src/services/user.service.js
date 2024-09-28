@@ -29,3 +29,9 @@ export const deleteUserAddress = async (userId, addressId) => {
   return response.data;
 };
 
+export const updatePassword = async (userId, password) => {
+  const response = await axios.put(`/api/users/password/${userId}`, {
+    password,
+  });
+  return response.data;
+};

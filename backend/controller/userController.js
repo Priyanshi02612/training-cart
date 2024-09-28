@@ -1,3 +1,4 @@
+const bcrypt = require('bcryptjs');
 const UserModel = require('../models/user.model');
 
 class UserController {
@@ -104,6 +105,47 @@ class UserController {
         success: true,
         data: existUser,
         message: 'Address removed successfully!',
+      });
+    } catch (error) {
+      res.status(500).json({ success: false, error: 'Internal server error.' });
+    }
+  };
+
+  updatePassword = async (req, res) => {
+    try {
+      const userId = req.params.userId;
+      const { password } = req.body;
+
+      const existUser = await UserModel.findById({ _id: userId });
+      if (!existUser) {
+        return res
+          .status(404)
+          .json({ success: false, error: 'User not found.' });
+      }
+
+      const isPassword = await bcrypt.compareSync(
+        password.old,
+        existUser.password
+      );
+
+      if (!isPassword) {
+        return res.status(401).json({
+          success: false,
+          error: 'Invalid old password.',
+        });
+      }
+
+      const salt = bcrypt.genSaltSync(10);
+      const hash = bcrypt.hashSync(password.new, salt);
+
+      existUser.password = hash;
+
+      await existUser.save();
+
+      return res.json({
+        success: true,
+        data: existUser,
+        message: 'Password updated successfully!',
       });
     } catch (error) {
       res.status(500).json({ success: false, error: 'Internal server error.' });
