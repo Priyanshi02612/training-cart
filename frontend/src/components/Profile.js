@@ -58,6 +58,11 @@ const Profile = () => {
         Profile
       </Text>
 
+      <Text fontSize={{ base: '12px', md: '16px' }}>
+        Update your details to keep your account information accurate and
+        up-to-date.
+      </Text>
+
       <FormControl mb='15px'>
         <FormLabel>Firstname:</FormLabel>
 

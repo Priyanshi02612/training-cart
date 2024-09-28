@@ -15,7 +15,7 @@ import Passwords from '../components/Passwords';
 const AccordionItemComponent = ({ title, children }) => (
   <AccordionItem>
     <AccordionButton>
-      <Box as='span' flex='1' textAlign='left'>
+      <Box as='span' flex='1' textAlign='left' fontSize='20px' fontWeight='500'>
         {title}
       </Box>
 

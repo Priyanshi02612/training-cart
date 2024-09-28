@@ -88,6 +88,11 @@ const Addresses = () => {
         Addresses
       </Text>
 
+      <Text fontSize={{ base: '12px', md: '16px' }}>
+        Please provide your address details to ensure accurate delivery and
+        service.
+      </Text>
+
       <Button
         bg='black'
         color='whitesmoke'
@@ -145,11 +150,7 @@ const Addresses = () => {
         </Box>
       ) : (
         user?.address?.length === 0 && (
-          <Text
-            mt='40px'
-            color='gray.500'
-            textAlign='center'
-          >
+          <Text mt='40px' color='gray.500' textAlign='center'>
             You haven't add your address yet.
           </Text>
         )
