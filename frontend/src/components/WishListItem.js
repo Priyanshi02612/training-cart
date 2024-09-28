@@ -78,6 +78,7 @@ const WishListItem = ({ product }) => {
             w='20px'
             h='20px'
             display={{ base: 'block', md: 'none' }}
+            onClick={addToCartHandler}
           />
 
           {removing ? (

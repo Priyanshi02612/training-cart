@@ -2,9 +2,10 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { ProductContext } from '../context/ProductContext';
 import cartEmpty from '../assets/preview.png';
-import { Box, Button, Flex, Image, Text } from '@chakra-ui/react';
+import { Box, Button, Flex, Icon, Image, Text } from '@chakra-ui/react';
 import { SearchContext } from '../context/SearchContext';
 import CartProductDetails from '../components/CartProductDetails';
+import { LuArrowLeftToLine } from 'react-icons/lu';
 
 const Cart = () => {
   const navigate = useNavigate();
@@ -56,8 +57,12 @@ const Cart = () => {
         pb='0'
         h={`calc(${window.innerHeight}px - 130px)`}
       >
-        <Flex justifyContent='space-between' alignItems='center'>
-          <Text fontWeight='bold' fontSize='32px'>
+        <Flex
+          justifyContent='space-between'
+          alignItems={{ base: 'normal', md: 'center' }}
+          flexDir={{ base: 'column', md: 'row' }}
+        >
+          <Text fontWeight='500' fontSize={{ base: '24px', lg: '32px' }}>
             Your Cart
           </Text>
 
@@ -65,10 +70,15 @@ const Cart = () => {
             bg='black'
             color='whitesmoke'
             letterSpacing='2px'
+            alignItems='center'
+            gap='4px'
             _hover={{ backgroundColor: '#463f3f' }}
+            borderRadius='0'
             onClick={() => navigate(-1)}
           >
-            Continue Shopping
+            <Icon as={LuArrowLeftToLine} w='20px' h='20px' />
+
+            <Text mb='0'>Continue Shopping</Text>
           </Button>
         </Flex>
 
@@ -103,6 +113,7 @@ const Cart = () => {
                 color='whitesmoke'
                 fontSize='20px'
                 letterSpacing='2px'
+                borderRadius='0'
                 _hover={{ backgroundColor: '#463f3f' }}
               >
                 Checkout

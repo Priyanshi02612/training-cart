@@ -19,6 +19,8 @@ const ProductProvider = ({ children }) => {
     localStorage.getItem('totalProducts') || 0
   );
 
+  const [addingToCart, setAddingToCart] = useState(false);
+
   const [wishList, setWishList] = useState();
 
   const { userId } = useContext(UserContext);
@@ -57,6 +59,7 @@ const ProductProvider = ({ children }) => {
   }, [userId]);
 
   const onAddProductsToCart = async (product, productCount) => {
+    setAddingToCart(true);
     try {
       const response = await addToCart(product._id, productCount, userId);
       setCart(response.data);
@@ -64,6 +67,8 @@ const ProductProvider = ({ children }) => {
       showToast(response.message, 'success');
     } catch (error) {
       showToast(error.response.data.error, 'error');
+    } finally {
+      setAddingToCart(false);
     }
   };
 
@@ -110,6 +115,8 @@ const ProductProvider = ({ children }) => {
         setCart,
         wishList,
         setWishList,
+        addingToCart,
+        setAddingToCart,
       }}
     >
       {children}

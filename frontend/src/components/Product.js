@@ -19,6 +19,7 @@ import { UserContext } from '../context/UserContext';
 import LoginModal from './LoginModal';
 import { FcLikePlaceholder, FcLike } from 'react-icons/fc';
 import useWishList from '../hook/useWishList';
+import { ProductContext } from '../context/ProductContext';
 
 const Product = ({ product }) => {
   const navigate = useNavigate();
@@ -32,10 +33,10 @@ const Product = ({ product }) => {
     isDecrementDisable,
   } = useCount(product);
   const { addToWishlist, removeFromWishlist, wishList } = useWishList();
-
+  const { addingToCart, setAddingToCart } = useContext(ProductContext);
   const { userId } = useContext(UserContext);
   const [loginModal, setLoginModal] = useState(false);
-  const [adding, setAdding] = useState(false);
+  const [productId, setProductId] = useState('');
 
   const [addedToWishlist, setAddedToWishlist] = useState(false);
 
@@ -59,16 +60,12 @@ const Product = ({ product }) => {
   };
 
   const handleAddToCartClick = () => {
-    setAdding(true);
-
     if (!userId) {
       setLoginModal(true);
       return;
     } else {
       addToCartHandler();
     }
-
-    setAdding(false);
   };
 
   const navigateToProductDetails = () => {
@@ -176,8 +173,11 @@ const Product = ({ product }) => {
               size='md'
               gap='4px'
               _hover={{ backgroundColor: 'black', color: 'whitesmoke' }}
-              isLoading={adding}
-              onClick={handleAddToCartClick}
+              isLoading={productId === product._id && addingToCart}
+              onClick={() => {
+                setProductId(product._id);
+                handleAddToCartClick();
+              }}
               isDisabled={isDisable}
             >
               <Icon as={FaShoppingCart} />
@@ -205,7 +205,7 @@ const Product = ({ product }) => {
       <LoginModal
         loginModal={loginModal}
         setLoginModal={setLoginModal}
-        setAdding={setAdding}
+        setAdding={setAddingToCart}
       />
     </>
   );

@@ -5,9 +5,8 @@ import {
   HiOutlineUser,
 } from 'react-icons/hi2';
 import { IoSearchOutline } from 'react-icons/io5';
-import { GiHamburgerMenu } from 'react-icons/gi';
 import { ProductContext } from '../context/ProductContext';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { SearchContext } from '../context/SearchContext';
 import {
   Box,
@@ -20,16 +19,14 @@ import {
   InputRightElement,
   Text,
   Tooltip,
-  useDisclosure,
 } from '@chakra-ui/react';
 import logo from '../assets/logo_1.png';
-import MenuDrawer from './MenuDrawer';
 import { UserContext } from '../context/UserContext';
 
 const Header = () => {
   const { totalProducts } = useContext(ProductContext);
   const navigate = useNavigate();
-  const { onOpen, isOpen, onClose } = useDisclosure();
+  const location = useLocation();
 
   const { user, userId } = useContext(UserContext);
   const { searchValue, setSearchValue } = useContext(SearchContext);
@@ -67,33 +64,38 @@ const Header = () => {
       flexDir='row'
     >
       <Flex alignItems='center' cursor='pointer' onClick={() => navigate('/')}>
-        <Image src={logo} w='60px' />
+        <Image src={logo} w={{ base: '34px', md: '60px' }} />
 
-        <Text mb='0' color='black' fontSize='32px' textTransform='uppercase'>
+        <Text
+          mb='0'
+          color='black'
+          fontSize={{ base: '24px', md: '32px' }}
+          textTransform='uppercase'
+        >
           SwiftCart
         </Text>
       </Flex>
 
-      <Flex
-        flex='1'
-        gap='12px'
-        alignItems='center'
-        justifyContent='end'
-        display={{ base: 'none', md: 'flex' }}
-      >
-        <InputGroup w={{ xl: '30%' }}>
-          <Input
-            type='text'
-            placeholder='Search Products...'
-            bg='white'
-            value={searchValue}
-            onChange={(e) => setSearchValue(e.target.value)}
-          />
+      <Flex flex='1' gap='4px' alignItems='center' justifyContent='end'>
+        {(location.pathname === '/' || location.pathname === '/cartpage') && (
+          <InputGroup
+            w={{ xl: '30%' }}
+            display={{ base: 'none', md: 'block' }}
+            boxShadow='lg'
+          >
+            <Input
+              type='text'
+              placeholder='Search Products...'
+              bg='white'
+              value={searchValue}
+              onChange={(e) => setSearchValue(e.target.value)}
+            />
 
-          <InputRightElement>
-            <Icon as={IoSearchOutline} w='32px' h='32px' />
-          </InputRightElement>
-        </InputGroup>
+            <InputRightElement>
+              <Icon as={IoSearchOutline} w='32px' h='32px' color='#717f95' />
+            </InputRightElement>
+          </InputGroup>
+        )}
 
         <Tooltip
           label={user !== null ? 'Profile' : 'Login'}
@@ -102,10 +104,24 @@ const Header = () => {
         >
           <Box cursor='pointer' onClick={navigateToProfile}>
             {userId ? (
-              <Flex alignItems='center'>
-                <Icon as={HiOutlineUser} w='32px' h='32px' />
+              <Flex alignItems='center' gap='4px'>
+                <Icon
+                  as={HiOutlineUser}
+                  w='40px'
+                  h='40px'
+                  backgroundColor='white'
+                  p='6px'
+                  borderRadius='20%'
+                  boxShadow='lg'
+                />
 
-                <Text mb='0'>{user?.firstname}</Text>
+                <Text
+                  mb='0'
+                  display={{ base: 'none', md: 'block' }}
+                  fontWeight='500'
+                >
+                  {user?.firstname}
+                </Text>
               </Flex>
             ) : (
               <Button
@@ -113,6 +129,7 @@ const Header = () => {
                 color='black'
                 letterSpacing='2px'
                 borderRadius='0'
+                display={{ base: 'none', md: 'flex' }}
                 _hover={{ backgroundColor: '#f3f3f3' }}
               >
                 Login
@@ -123,7 +140,15 @@ const Header = () => {
 
         <Tooltip label='Wishlist' hasArrow placement='bottom'>
           <Box cursor='pointer' onClick={navigateToWishlist}>
-            <Icon as={HiOutlineShoppingBag} w='32px' h='32px' />
+            <Icon
+              as={HiOutlineShoppingBag}
+              w='40px'
+              h='40px'
+              backgroundColor='white'
+              p='6px'
+              borderRadius='20%'
+              boxShadow='lg'
+            />
           </Box>
         </Tooltip>
 
@@ -131,17 +156,20 @@ const Header = () => {
           <Box cursor='pointer' onClick={navigateToCarts}>
             <Icon
               as={HiOutlineShoppingCart}
-              w='32px'
-              h='32px'
+              w='40px'
+              h='40px'
               position='relative'
+              backgroundColor='white'
+              p='6px'
+              borderRadius='20%'
+              boxShadow='lg'
             />
 
             <Text
               w='38px'
-              fontSize='20px'
               fontWeight='500'
               position='absolute'
-              top='16px'
+              top={{ base: '20px', md: '24px' }}
               right={{ base: '-10px', lg: '-2px', xl: '40px' }}
               transform='translate(-50%,-50%)'
             >
@@ -150,20 +178,6 @@ const Header = () => {
           </Box>
         </Tooltip>
       </Flex>
-
-      <Icon
-        as={GiHamburgerMenu}
-        w='28px'
-        h='28px'
-        onClick={onOpen}
-        display={{ base: 'block', md: 'none' }}
-      />
-
-      <MenuDrawer
-        isOpen={isOpen}
-        onClose={onClose}
-        totalProducts={totalProducts}
-      />
     </Flex>
   );
 };

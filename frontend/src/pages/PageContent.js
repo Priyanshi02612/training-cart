@@ -7,8 +7,11 @@ import noDataFound from '../assets/no-data-found.jpg';
 import {
   Box,
   Flex,
+  Icon,
   Image,
   Input,
+  InputGroup,
+  InputLeftElement,
   Select,
   SimpleGrid,
   Spinner,
@@ -16,6 +19,7 @@ import {
 } from '@chakra-ui/react';
 import CategoryBar from '../components/CategoryBar';
 import { ProductContext } from '../context/ProductContext';
+import { IoSearchOutline } from 'react-icons/io5';
 
 const PageContent = () => {
   const {
@@ -39,17 +43,27 @@ const PageContent = () => {
 
   return (
     <Box p='20px'>
-      <Input
-        type='text'
-        placeholder='Search Products...'
+      <InputGroup
         bg='white'
         display={{ base: 'block', md: 'none' }}
-        value={searchValue}
-        onChange={(e) => setSearchValue(e.target.value)}
-      />
+        boxShadow='lg'
+      >
+        <Input
+          type='text'
+          placeholder='Search Products...'
+          value={searchValue}
+          onChange={(e) => setSearchValue(e.target.value)}
+        />
+
+        <InputLeftElement>
+          <Icon as={IoSearchOutline} w='24px' h='24px' color='#717f95' />
+        </InputLeftElement>
+      </InputGroup>
 
       <Select
         display={{ base: 'block', md: 'none' }}
+        boxShadow='lg'
+        bg='white'
         my='12px'
         onChange={(e) => handleCategoryChange(e.target.value)}
         value={selectedCategory}

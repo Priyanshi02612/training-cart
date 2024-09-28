@@ -1,4 +1,4 @@
-import { Box, Text } from '@chakra-ui/react';
+import { Box, Button, Text } from '@chakra-ui/react';
 import React, { useContext, useEffect, useState } from 'react';
 import { FiUser } from 'react-icons/fi';
 import { GrMapLocation } from 'react-icons/gr';
@@ -70,6 +70,19 @@ const MyAccount = () => {
       />
 
       <AccountAccordion />
+
+      <Button
+        my='20px'
+        bg='black'
+        color='whitesmoke'
+        letterSpacing='2px'
+        borderRadius='0'
+        _hover={{ backgroundColor: '#463f3f' }}
+        display={{ base: 'flex', lg: 'none' }}
+        onClick={handleLogOutUser}
+      >
+        LogOut
+      </Button>
     </Box>
   );
 };
