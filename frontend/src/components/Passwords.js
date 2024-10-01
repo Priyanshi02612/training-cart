@@ -24,6 +24,7 @@ const Passwords = () => {
     try {
       const response = await updatePassword(userId, password);
       setUser(response.data);
+      localStorage.setItem('user', JSON.stringify(response.data));
       showToast(response.message, 'success');
     } catch (error) {
       showToast(error.response.data.error, 'error');

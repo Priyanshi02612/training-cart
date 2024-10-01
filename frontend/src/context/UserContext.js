@@ -4,7 +4,9 @@ import { getCurrentUser } from '../services/user.service';
 export const UserContext = createContext();
 
 const UserProvider = ({ children }) => {
-  const [user, setUser] = useState({});
+  const [user, setUser] = useState(
+    JSON.parse(localStorage.getItem('user')) || {}
+  );
   const [gettingUser, setGettingUser] = useState(false);
   const userId = localStorage.getItem('userId');
 
@@ -16,6 +18,7 @@ const UserProvider = ({ children }) => {
         setGettingUser(true);
         const response = await getCurrentUser(userId);
         setUser(response.data);
+        localStorage.setItem('user', JSON.stringify(response.data));
       } catch (error) {
         console.log(error);
       } finally {

@@ -6,12 +6,18 @@ import { Box, Button, Flex, Icon, Image, Text } from '@chakra-ui/react';
 import { SearchContext } from '../context/SearchContext';
 import CartProductDetails from '../components/CartProductDetails';
 import { LuArrowLeftToLine } from 'react-icons/lu';
+import { sendPayment } from '../services/payment.service';
+import { PUBLIC_KEY } from '../config';
+import { loadStripe } from '@stripe/stripe-js';
 
 const Cart = () => {
   const navigate = useNavigate();
-  const { handleRemoveProduct, cart } = useContext(ProductContext);
+  const { handleRemoveProduct, cart, setOrderData } =
+    useContext(ProductContext);
   const [addedCartProducts, setAddedCartProducts] = useState([]);
-  const [totalAmount, setTotalAmount] = useState(0);
+  const [totalAmount, setTotalAmount] = useState(
+    localStorage.getItem('totalAmount') || 0
+  );
   const { searchValue, products } = useContext(SearchContext);
   const { state } = useLocation();
 
@@ -47,6 +53,29 @@ const Cart = () => {
     setAddedCartProducts(updatedCartProducts);
     setTotalAmount(calculateTotalAmount(updatedCartProducts));
   }, [searchValue, products, cart, state]);
+
+  const handleCheckout = async () => {
+    const stripe = await loadStripe(PUBLIC_KEY);
+
+    try {
+      const session = await sendPayment(addedCartProducts, totalAmount);
+      console.log(session)
+      setOrderData(session.data);
+      localStorage.setItem('orderData', JSON.stringify(session.data));
+      localStorage.setItem('totalAmount', totalAmount);
+
+      const result = await stripe.redirectToCheckout({
+        sessionId: session.id,
+      });
+      console.log(result)
+
+      // if (result.error) {
+      //   console.error(result.error);
+      // }
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
   return (
     <Box mt='40px' overflow='hidden'>
@@ -115,6 +144,7 @@ const Cart = () => {
                 letterSpacing='2px'
                 borderRadius='0'
                 _hover={{ backgroundColor: '#463f3f' }}
+                onClick={handleCheckout}
               >
                 Checkout
               </Button>

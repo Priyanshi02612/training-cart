@@ -42,6 +42,7 @@ const Profile = () => {
 
       const response = await updateUser(user?._id, formData);
       setUser(response.data);
+      localStorage.setItem('user', JSON.stringify(response.data));
 
       showToast(response.message, 'success');
     } catch (error) {

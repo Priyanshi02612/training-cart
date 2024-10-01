@@ -48,6 +48,7 @@ const Addresses = () => {
     try {
       const response = await updateUserAddress(userId, address);
       setUser(response.data);
+      localStorage.setItem('user', JSON.stringify(response.data));
       showToast(response.message, 'success');
       setAddress({
         street: '',
@@ -74,6 +75,7 @@ const Addresses = () => {
 
       const response = await deleteUserAddress(userId, addressId);
       setUser(response.data);
+      localStorage.setItem('user', JSON.stringify(response.data));
       showToast(response.message, 'success');
     } catch (error) {
       showToast(error.response.data.error, 'error');

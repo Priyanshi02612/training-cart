@@ -27,6 +27,10 @@ const ProductProvider = ({ children }) => {
 
   const toast = useToast();
 
+  const [orderData, setOrderData] = useState(
+    JSON.parse(localStorage.getItem('orderData')) || []
+  );
+
   useEffect(() => {
     const fetchUsersCart = async () => {
       try {
@@ -117,6 +121,8 @@ const ProductProvider = ({ children }) => {
         setWishList,
         addingToCart,
         setAddingToCart,
+        orderData,
+        setOrderData,
       }}
     >
       {children}
