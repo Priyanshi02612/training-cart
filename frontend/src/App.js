@@ -12,6 +12,10 @@ import SingleProduct from './pages/SingleProduct';
 import MyAccount from './pages/MyAccount';
 import ResetPassword from './pages/ResetPassword';
 import CheckoutSuccess from './pages/CheckoutSuccess';
+import Profile from "./components/Profile";
+import OrderPage from "./components/OrderPage";
+import Addresses from "./components/Addresses";
+import Passwords from "./components/Passwords";
 
 axios.defaults.baseURL = API_BASE_URL;
 
@@ -24,7 +28,12 @@ function App() {
           <Route path='/products/:productTitle' element={<SingleProduct />} />
           <Route path='/cartpage' element={<Cart />} />
           <Route path='/wishlist' element={<WishList />} />
-          <Route path='/profile' element={<MyAccount />} />
+          <Route path='/profile' element={<MyAccount />} >
+            <Route path="/profile/" element={<Profile />} />
+            <Route path="/profile/orders" element={<OrderPage />} />
+            <Route path="/profile/address" element={<Addresses />} />
+            <Route path="/profile/password" element={<Passwords />} />
+          </Route>
           <Route path='/checkout' element={<CheckoutSuccess />} />
         </Route>
         <Route path='/login' element={<LoginPage />} />

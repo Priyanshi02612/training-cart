@@ -14,22 +14,22 @@ const pages = [
   {
     title: 'Profile',
     icon: FiUser,
-    path: '/profile',
+    path: '/profile/',
   },
   {
     title: 'Orders',
     icon: BsBoxSeam,
-    path: '/orders',
+    path: '/profile/orders',
   },
   {
     title: 'Addresses',
     icon: GrMapLocation,
-    path: '/',
+    path: '/profile/address',
   },
   {
     title: 'Passwords',
     icon: RiLock2Line,
-    path: '/',
+    path: '/profile/password',
   },
 ];
 
@@ -46,8 +46,9 @@ const MyAccount = () => {
     localStorage.setItem('currentTab', selectedTab);
   }, [selectedTab]);
 
-  const handleTabChange = (tabIndex) => {
+  const handleTabChange = (tabIndex, page) => {
     setSelectedTab(tabIndex);
+    navigate(page.path);
   };
 
   const handleLogOutUser = () => {
@@ -69,10 +70,8 @@ const MyAccount = () => {
         handleLogOutUser={handleLogOutUser}
       />
 
-      <AccountAccordion />
-
       <Button
-        my='20px'
+        m='20px auto'
         bg='black'
         color='whitesmoke'
         letterSpacing='2px'
