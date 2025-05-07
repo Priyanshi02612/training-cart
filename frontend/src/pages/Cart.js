@@ -21,12 +21,13 @@ import { sendPayment } from "../services/payment.service";
 import { PUBLIC_KEY } from "../config";
 import { loadStripe } from "@stripe/stripe-js";
 import { UserContext } from "../context/UserContext";
+import { placeOrder } from "../services/order.service";
 
 const Cart = () => {
   const navigate = useNavigate();
   const { state } = useLocation();
 
-  const { handleRemoveProduct, cart, setOrderData } =
+  const { handleRemoveProduct, cart, setCart, setOrderData, showToast } =
     useContext(ProductContext);
   const { searchValue, products } = useContext(SearchContext);
   const { user } = useContext(UserContext);
@@ -38,6 +39,8 @@ const Cart = () => {
   const [showModal, setShowModal] = useState(false);
 
   const addingAddress = true;
+
+  const userId = localStorage.getItem("userId");
 
   const calculateTotalAmount = (products) => {
     return products.reduce(
@@ -80,9 +83,11 @@ const Cart = () => {
     if (!user.address.length) {
       setShowModal(true);
     }
-    const stripe = await loadStripe(PUBLIC_KEY);
+
+    handlePlaceOrder();
 
     try {
+      const stripe = await loadStripe(PUBLIC_KEY);
       const session = await sendPayment(addedCartProducts, totalAmount);
 
       setOrderData(session.data);
@@ -96,9 +101,26 @@ const Cart = () => {
 
       if (result.error) {
         console.error(result.error);
+        return;
       }
+
+      setCart([]);
     } catch (error) {
       console.error(error);
+    }
+  };
+
+  const handlePlaceOrder = async () => {
+    const orderDetails = {
+      products: addedCartProducts,
+      totalAmount,
+    };
+
+    try {
+      const response = await placeOrder(orderDetails, userId);
+      showToast(response.message, "success");
+    } catch (error) {
+      showToast(error.response.error, "error");
     }
   };
 

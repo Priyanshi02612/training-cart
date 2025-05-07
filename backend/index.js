@@ -44,6 +44,7 @@ const userRouter = require('./routes/user.route');
 const cartRouter = require('./routes/cart.route');
 const wishListRouter = require('./routes/wishlist.route');
 const paymentRouter = require('./routes/payment.route');
+const orderRouter = require('./routes/order.route');
 
 app.use('/api/products', productRouter);
 app.use('/api/categories', categoryRouter);
@@ -52,3 +53,4 @@ app.use('/api/users', userRouter);
 app.use('/api/carts', cartRouter);
 app.use('/api/wishlists', wishListRouter);
 app.use('/api/payments', paymentRouter);
+app.use('/api/orders', orderRouter);
