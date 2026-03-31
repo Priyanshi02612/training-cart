@@ -5,7 +5,6 @@ import { GrMapLocation } from 'react-icons/gr';
 import { RiLock2Line } from 'react-icons/ri';
 import { BsBoxSeam } from 'react-icons/bs';
 import { useNavigate } from 'react-router';
-import AccountAccordion from '../components/AccountAccordion';
 import AccountTabs from '../components/AccountTabs';
 import { UserContext } from '../context/UserContext';
 import { ProductContext } from '../context/ProductContext';
