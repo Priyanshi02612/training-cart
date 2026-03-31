@@ -1,4 +1,5 @@
 import {
+  Badge,
   Button,
   Flex,
   Icon,
@@ -10,87 +11,137 @@ import {
 } from '@chakra-ui/react';
 import React from 'react';
 import { FaCartPlus, FaTrash } from 'react-icons/fa';
+import { useNavigate } from 'react-router';
 import useCount from '../hook/useCount';
 import useWishList from '../hook/useWishList';
 
 const WishListItem = ({ product }) => {
+  const navigate = useNavigate();
   const { addToCartHandler } = useCount(product);
   const { removeFromWishlist, removing } = useWishList();
 
+  const stockColor =
+    product.availabilityStatus === 'In Stock'
+      ? { bg: 'rgba(15, 159, 110, 0.12)', color: '#0f9f6e' }
+      : product.availabilityStatus === 'Low Stock'
+      ? { bg: 'rgba(201, 135, 0, 0.12)', color: '#c98700' }
+      : { bg: 'rgba(220, 38, 38, 0.12)', color: '#dc2626' };
+
   return (
-    <Tr borderBottom='2px solid' borderBottomColor='lightgrey'>
-      <Td>
+    <Tr className='wishlist-row'>
+      <Td borderBottom='1px solid' borderBottomColor='rgba(148, 163, 184, 0.16)' py='18px'>
         <Flex
           alignItems='center'
-          gap='12px'
+          gap='14px'
           flexWrap={{ base: 'wrap', md: 'nowrap' }}
           justifyContent={{ base: 'center', md: 'normal' }}
         >
-          <Image src={product.thumbnail} w='100px' h='100px' />
+          <Image
+            src={product.thumbnail}
+            w='96px'
+            h='96px'
+            borderRadius='18px'
+            objectFit='cover'
+            border='1px solid rgba(148, 163, 184, 0.18)'
+            bg='white'
+            cursor='pointer'
+            onClick={() =>
+              navigate(`/products/:${product.title}`, {
+                state: { product },
+              })
+            }
+          />
 
-          <Text
-            mb='0'
-            textAlign={{ base: 'center', md: 'left' }}
-            noOfLines={{ base: '2', md: '1' }}
-          >
-            {product.title}
-          </Text>
+          <Flex flexDir='column' gap='6px'>
+            <Text
+              mb='0'
+              textAlign={{ base: 'center', md: 'left' }}
+              fontWeight='700'
+              color='#0f172a'
+              cursor='pointer'
+              onClick={() =>
+                navigate(`/products/:${product.title}`, {
+                  state: { product },
+                })
+              }
+            >
+              {product.title}
+            </Text>
+            <Text mb='0' color='#64748b' fontSize='14px' noOfLines={2}>
+              {product.description}
+            </Text>
+          </Flex>
         </Flex>
       </Td>
 
-      <Td color='green' fontWeight='bold'>
-        ${product.price}
+      <Td borderBottom='1px solid' borderBottomColor='rgba(148, 163, 184, 0.16)'>
+        <Text color='#0f9f6e' fontWeight='800' fontSize='22px' mb='0'>
+          ${product.price}
+        </Text>
       </Td>
 
-      <Td
-        color={
-          product.availabilityStatus === 'In Stock'
-            ? 'black'
-            : product.availabilityStatus === 'Low Stock'
-            ? '#c98700'
-            : 'red'
-        }
-        fontWeight='500'
-      >
-        {product.availabilityStatus}
+      <Td borderBottom='1px solid' borderBottomColor='rgba(148, 163, 184, 0.16)'>
+        <Badge
+          bg={stockColor.bg}
+          color={stockColor.color}
+          textTransform='none'
+          borderRadius='999px'
+          px='10px'
+          py='6px'
+          fontSize='12px'
+        >
+          {product.availabilityStatus}
+        </Badge>
       </Td>
 
-      <Td>
+      <Td borderBottom='1px solid' borderBottomColor='rgba(148, 163, 184, 0.16)'>
         <Flex
           justifyContent={{ base: 'center', lg: 'space-between' }}
           alignItems='center'
-          gap={{ base: '20px', md: '40px' }}
+          gap='14px'
+          flexWrap='wrap'
         >
           <Button
-            bg='black'
+            bg='linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)'
             display={{ base: 'none', md: 'flex' }}
-            color='whitesmoke'
-            letterSpacing='2px'
-            borderRadius='0'
-            _hover={{ backgroundColor: '#463f3f' }}
+            color='white'
+            borderRadius='16px'
+            _hover={{ backgroundColor: '#1d4ed8' }}
             onClick={addToCartHandler}
+            leftIcon={<FaCartPlus />}
+            boxShadow='0 14px 28px rgba(37, 99, 235, 0.18)'
           >
-            Add To Cart
+            Add to cart
           </Button>
 
-          <Icon
-            as={FaCartPlus}
-            w='20px'
-            h='20px'
-            display={{ base: 'block', md: 'none' }}
+          <Button
+            display={{ base: 'flex', md: 'none' }}
+            bg='rgba(37, 99, 235, 0.12)'
+            color='#2563eb'
+            borderRadius='14px'
             onClick={addToCartHandler}
-          />
+            minW='42px'
+            h='42px'
+            p='0'
+          >
+            <Icon as={FaCartPlus} w='18px' h='18px' />
+          </Button>
 
           {removing ? (
             <Spinner size='sm' />
           ) : (
-            <Icon
-              as={FaTrash}
-              opacity='0.2'
-              _hover={{ opacity: 1 }}
-              cursor='pointer'
+            <Button
+              bg='rgba(255,255,255,0.86)'
+              color='#dc2626'
+              border='1px solid'
+              borderColor='rgba(248, 113, 113, 0.25)'
+              borderRadius='16px'
+              _hover={{ bg: '#fff1f2' }}
               onClick={() => removeFromWishlist(product._id)}
-            />
+              leftIcon={<FaTrash />}
+            >
+              Remove
+            </Button>
           )}
         </Flex>
       </Td>

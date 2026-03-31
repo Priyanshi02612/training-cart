@@ -11,9 +11,8 @@ const AppLayout = () => {
   return (
     <Box
       position='relative'
-      h='100vh'
-      overflowY='scroll'
-      style={{ scrollbarWidth: 'none' }}
+      minH='100vh'
+      className='app-shell'
     >
       <UserProvider>
         <ProductProvider>

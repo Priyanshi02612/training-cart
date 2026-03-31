@@ -62,20 +62,22 @@ const AddressModal = ({
       onClose={setOpenAddressModal}
       size='xl'
       isCentered
+      className='account-modal'
     >
-      <ModalOverlay />
+      <ModalOverlay bg='blackAlpha.300' backdropFilter='blur(8px)' />
 
-      <ModalContent p='12px' w={{ base: '364px', md: '560px' }}>
+      <ModalContent p='12px' w={{ base: '364px', md: '560px' }} bg='linear-gradient(180deg, rgba(255,255,255,0.98), rgba(239,246,255,0.96))'>
         <ModalHeader>Add a new address</ModalHeader>
 
         <ModalBody>
-          <Box maxH={{ base: '460px', lg: '600px' }} overflow='auto'>
+          <Box maxH={{ base: '460px', lg: '600px' }} overflow='auto' pb='4px'>
             <Flex flexDir={{ base: 'column', lg: 'row' }} gap='12px'>
               <FormControl mb='15px'>
                 <FormLabel>Street</FormLabel>
 
                 <Input
                   type='text'
+                  className='account-input'
                   value={address.street}
                   onChange={(e) =>
                     setAddress({ ...address, street: e.target.value })
@@ -88,6 +90,7 @@ const AddressModal = ({
 
                 <Input
                   type='text'
+                  className='account-input'
                   value={address.area}
                   onChange={(e) =>
                     setAddress({ ...address, area: e.target.value })
@@ -101,6 +104,7 @@ const AddressModal = ({
 
               <Input
                 type='text'
+                className='account-input'
                 placeholder='E.g. near apollo hospital'
                 value={address.landmark}
                 onChange={(e) =>
@@ -115,6 +119,7 @@ const AddressModal = ({
 
                 <Input
                   type='text'
+                  className='account-input'
                   value={address.city}
                   onChange={(e) =>
                     setAddress({ ...address, city: e.target.value })
@@ -127,6 +132,7 @@ const AddressModal = ({
 
                 <Input
                   type='text'
+                  className='account-input'
                   value={address.state}
                   onChange={(e) =>
                     setAddress({ ...address, state: e.target.value })
@@ -141,6 +147,7 @@ const AddressModal = ({
 
                 <Input
                   type='text'
+                  className='account-input'
                   value={address.country}
                   onChange={(e) =>
                     setAddress({ ...address, country: e.target.value })
@@ -153,6 +160,7 @@ const AddressModal = ({
 
                 <Input
                   type='number'
+                  className='account-input'
                   value={address.pincode}
                   onChange={(e) =>
                     setAddress({ ...address, pincode: e.target.value })
@@ -162,12 +170,12 @@ const AddressModal = ({
             </Flex>
 
             <FormControl>
-              <FormLabel>Address Type</FormLabel>
+              <FormLabel>Address type</FormLabel>
 
-              <RadioGroup>
+              <RadioGroup value={address.type}>
                 <Stack spacing={5} direction='row'>
                   <Radio
-                    colorScheme='gray'
+                    colorScheme='blue'
                     value='home'
                     onChange={(e) =>
                       setAddress({ ...address, type: e.target.value })
@@ -177,7 +185,7 @@ const AddressModal = ({
                   </Radio>
 
                   <Radio
-                    colorScheme='gray'
+                    colorScheme='blue'
                     value='work'
                     onChange={(e) =>
                       setAddress({ ...address, type: e.target.value })
@@ -189,45 +197,47 @@ const AddressModal = ({
               </RadioGroup>
             </FormControl>
 
-            <Flex flexDir='column' mt='20px' gap='20px'>
+            <Flex flexDir='column' mt='20px' gap='14px'>
               <Button
-                bg='black'
-                color='whitesmoke'
-                letterSpacing='2px'
-                borderRadius='0'
+                bg='white'
+                color='#0f172a'
                 gap='8px'
                 w='fit-content'
-                _hover={{ backgroundColor: '#463f3f' }}
+                border='1px solid'
+                borderColor='rgba(148, 163, 184, 0.22)'
+                borderRadius='16px'
+                _hover={{ backgroundColor: '#f8fafc' }}
                 isLoading={gettingLocation}
                 onClick={handleGetLocation}
               >
-                <Icon as={BiCurrentLocation} w='24px' h='24px' />
+                <Icon as={BiCurrentLocation} w='20px' h='20px' />
 
-                <Text mb='0'>Get Current Location</Text>
+                <Text mb='0'>Use current location</Text>
               </Button>
 
-              <Flex gap='20px'>
+              <Flex gap='12px'>
                 <Button
-                  bg='black'
+                  bg='white'
                   flex='1'
-                  color='whitesmoke'
-                  letterSpacing='2px'
-                  borderRadius='0'
-                  _hover={{ backgroundColor: '#463f3f' }}
+                  color='#0f172a'
+                  border='1px solid'
+                  borderColor='rgba(148, 163, 184, 0.22)'
+                  borderRadius='16px'
+                  _hover={{ backgroundColor: '#f8fafc' }}
                   onClick={() => setOpenAddressModal(false)}
                 >
-                  Cancle
+                  Cancel
                 </Button>
 
                 <Button
-                  bg='black'
+                  bg='linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)'
                   flex='1'
-                  color='whitesmoke'
-                  letterSpacing='2px'
-                  borderRadius='0'
-                  _hover={{ backgroundColor: '#463f3f' }}
+                  color='white'
+                  borderRadius='16px'
+                  _hover={{ backgroundColor: '#1d4ed8' }}
                   onClick={handleSaveAddress}
                   isLoading={updating}
+                  boxShadow='0 18px 36px rgba(37, 99, 235, 0.22)'
                 >
                   Save
                 </Button>

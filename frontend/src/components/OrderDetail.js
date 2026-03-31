@@ -1,57 +1,52 @@
 import React from 'react';
+import { Box, Divider, Flex, Text } from '@chakra-ui/react';
 
-const OrderDetail = ({product}) => {
+const OrderDetail = ({ product }) => {
+  const discountAmount = (
+    ((product.discountPercentage * product.price) / 100).toFixed(2) *
+    product.productCount
+  ).toFixed(2);
+  const totalAmount = (
+    (product.price -
+      ((product.discountPercentage * product.price) / 100).toFixed(2)) *
+    product.productCount
+  ).toFixed(2);
+
   return (
-    <div className='card p-4 justify-content-center' style={{ width: '20rem' }}>
-      <div className='row'>
-        <div className='col'>Product title</div>
+    <Box className='order-detail-card' p='18px'>
+      <Text fontSize='18px' fontWeight='700' mb='12px' noOfLines={2}>
+        {product.title}
+      </Text>
 
-        <div className='col text-end'>{product.title}</div>
-      </div>
+      <Divider mb='12px' borderColor='rgba(148, 163, 184, 0.18)' />
 
-      <hr />
+      <Flex justifyContent='space-between' mb='8px'>
+        <Text mb='0' color='#64748b'>Quantity</Text>
+        <Text mb='0' fontWeight='700'>{product.productCount}</Text>
+      </Flex>
 
-      <div className='row'>
-        <div className='col'>Quantity</div>
-
-        <div className='col text-end'>{product.productCount}</div>
-      </div>
-
-      <div className='row'>
-        <div className='col'>Price</div>
-
-        <div className='col text-end'>
+      <Flex justifyContent='space-between' mb='8px'>
+        <Text mb='0' color='#64748b'>Price</Text>
+        <Text mb='0' fontWeight='700'>
           ${(product.price * product.productCount).toFixed(2)}
-        </div>
-      </div>
+        </Text>
+      </Flex>
 
-      <div className='row'>
-        <div className='col'>Discount</div>
+      <Flex justifyContent='space-between' mb='8px'>
+        <Text mb='0' color='#64748b'>Discount</Text>
+        <Text mb='0' color='#0f9f6e' fontWeight='700'>
+          - ${discountAmount}
+        </Text>
+      </Flex>
 
-        <div className='col text-end text-success'>
-          - $
-          {(
-            ((product.discountPercentage * product.price) / 100).toFixed(2) *
-            product.productCount
-          ).toFixed(2)}
-        </div>
-      </div>
+      <Divider my='12px' borderColor='rgba(148, 163, 184, 0.18)' />
 
-      <hr />
-
-      <div className='row'>
-        <div className='col'>Total Amount</div>
-
-        <div className='col text-end'>
-          $
-          {(
-            (product.price -
-              ((product.discountPercentage * product.price) / 100).toFixed(2)) *
-            product.productCount
-          ).toFixed(2)}
-        </div>
-      </div>
-    </div>
+      <Flex justifyContent='space-between'>
+        <Text mb='0' fontWeight='700'>Total amount</Text>
+        <Text mb='0' fontWeight='800'>${totalAmount}</Text>
+      </Flex>
+    </Box>
   );
 };
+
 export default OrderDetail;

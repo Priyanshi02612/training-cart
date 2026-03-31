@@ -7,12 +7,13 @@ const ProductCategory = ({ category }) => {
   return (
     <Text
       w='100%'
-      textAlign='center'
-      p='8px 16px'
+      textAlign='left'
+      p='12px 16px'
       cursor='pointer'
       mb='0'
-      borderBottom='1px solid'
-      borderBottomColor='lightgray'
+      borderRadius='18px'
+      color='#475569'
+      fontWeight='600'
       className={`list-group-item ${
         selectedCategory === category.slug ? 'active-category' : ''
       }`}

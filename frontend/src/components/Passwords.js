@@ -4,6 +4,7 @@ import {
   Checkbox,
   FormControl,
   FormLabel,
+  Grid,
   Input,
   Text,
 } from '@chakra-ui/react';
@@ -34,67 +35,76 @@ const Passwords = () => {
   };
 
   return (
-    <Box>
-      <Text fontSize='28px' display={{ base: 'none', lg: 'block' }}>
-        Change Password
+    <Box className='account-section-card' p={{ base: '18px', md: '24px' }}>
+      <Text fontSize='12px' textTransform='uppercase' letterSpacing='0.08em' color='#2563eb' fontWeight='800' mb='8px'>
+        Security
+      </Text>
+      <Text fontSize={{ base: '26px', md: '32px' }} fontWeight='700' mb='8px'>
+        Change password
+      </Text>
+      <Text color='#64748b' mb='22px'>
+        Update your password regularly to keep your account secure.
       </Text>
 
-      <Text fontSize={{ base: '12px', md: '16px' }}>
-        Update your password to keep your account secure.
-      </Text>
+      <Grid templateColumns={{ base: '1fr', md: '1fr' }} gap='16px' maxW='720px'>
+        <FormControl>
+          <FormLabel color='#334155' fontWeight='700'>
+            Current password
+          </FormLabel>
+          <Input
+            type={showPasswords ? 'text' : 'password'}
+            className='account-input'
+            value={password.old}
+            onChange={(e) => setPassword({ ...password, old: e.target.value })}
+          />
+        </FormControl>
 
-      <FormControl>
-        <FormLabel>Enter Old Password:</FormLabel>
+        <FormControl>
+          <FormLabel color='#334155' fontWeight='700'>
+            New password
+          </FormLabel>
+          <Input
+            type={showPasswords ? 'text' : 'password'}
+            className='account-input'
+            value={password.new}
+            onChange={(e) => setPassword({ ...password, new: e.target.value })}
+          />
+        </FormControl>
 
-        <Input
-          type={showPasswords ? 'text' : 'password'}
-          w={{ base: '100%', lg: '50%' }}
-          value={password.old}
-          onChange={(e) => setPassword({ ...password, old: e.target.value })}
-        />
-      </FormControl>
+        <FormControl>
+          <FormLabel color='#334155' fontWeight='700'>
+            Confirm new password
+          </FormLabel>
+          <Input
+            type={showPasswords ? 'text' : 'password'}
+            className='account-input'
+            value={password.confirm}
+            onChange={(e) =>
+              setPassword({ ...password, confirm: e.target.value })
+            }
+          />
+        </FormControl>
+      </Grid>
 
-      <FormControl mt='12px'>
-        <FormLabel>Enter New Password:</FormLabel>
-
-        <Input
-          type={showPasswords ? 'text' : 'password'}
-          w={{ base: '100%', lg: '50%' }}
-          value={password.new}
-          onChange={(e) => setPassword({ ...password, new: e.target.value })}
-        />
-      </FormControl>
-
-      <FormControl mt='12px'>
-        <FormLabel>Enter Confirm Password:</FormLabel>
-
-        <Input
-          type={showPasswords ? 'text' : 'password'}
-          w={{ base: '100%', lg: '50%' }}
-          value={password.confirm}
-          onChange={(e) =>
-            setPassword({ ...password, confirm: e.target.value })
-          }
-        />
-      </FormControl>
-
-      <FormControl>
-        <Checkbox onChange={() => setShowPasswords(!showPasswords)}>
-          Show passwords!
-        </Checkbox>
-      </FormControl>
+      <Checkbox
+        mt='16px'
+        colorScheme='blue'
+        onChange={() => setShowPasswords(!showPasswords)}
+      >
+        Show passwords
+      </Checkbox>
 
       <Button
-        mt='20px'
-        bg='black'
-        color='whitesmoke'
-        letterSpacing='2px'
-        borderRadius='0'
-        _hover={{ backgroundColor: '#463f3f' }}
+        mt='22px'
+        bg='linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)'
+        color='white'
+        borderRadius='18px'
+        _hover={{ backgroundColor: '#1d4ed8' }}
         isLoading={updatingPassword}
         onClick={handleUpdatePassword}
+        boxShadow='0 18px 36px rgba(37, 99, 235, 0.22)'
       >
-        Save
+        Save password
       </Button>
     </Box>
   );

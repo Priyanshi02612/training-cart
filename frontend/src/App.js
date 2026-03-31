@@ -16,6 +16,8 @@ import Profile from "./components/Profile";
 import OrderPage from "./components/OrderPage";
 import Addresses from "./components/Addresses";
 import Passwords from "./components/Passwords";
+import UserDetails from './components/UserDetails';
+import PaymentPage from './components/PaymentPage';
 
 axios.defaults.baseURL = API_BASE_URL;
 
@@ -34,6 +36,8 @@ function App() {
             <Route path="/profile/address" element={<Addresses />} />
             <Route path="/profile/password" element={<Passwords />} />
           </Route>
+          <Route path='/checkout/details' element={<UserDetails />} />
+          <Route path='/checkout/payment' element={<PaymentPage />} />
           <Route path='/checkout' element={<CheckoutSuccess />} />
         </Route>
         <Route path='/login' element={<LoginPage />} />
